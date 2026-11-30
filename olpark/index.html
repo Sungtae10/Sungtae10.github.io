@@ -9,7 +9,7 @@
 <style>
 :root{
   --fs:16px; --bg:#f6f7f4; --card:#ffffff; --ink:#1b1f1d; --mute:#5c655f; --line:#dfe4df;
-  --green:#1f6f5b; --green-2:#e3f1ec; --amber:#b8860b; --amber-2:#fff4d6; --red:#b23a3a; --red-2:#fde7e7;
+  --green:#1f6f5b; --green-2:#e3f1ec; --amber:#8a6500; --amber-2:#fff4d6; --red:#b23a3a; --red-2:#fde7e7;
   --blue:#25527a; --blue-2:#e6eef6; --radius:14px; --shadow:0 1px 2px rgba(0,0,0,.05), 0 6px 20px rgba(20,40,30,.06);
 }
 html{font-size:var(--fs)}
@@ -27,7 +27,7 @@ header .bar{max-width:1080px;margin:0 auto;display:flex;align-items:center;gap:1
 .btn{appearance:none;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:10px 14px;font:inherit;font-weight:600;cursor:pointer;min-height:44px}
 .btn:hover{border-color:var(--green)}
 .btn.primary{background:var(--green);color:#fff;border-color:var(--green)}
-.btn.small{min-height:36px;padding:6px 10px;font-size:.9rem}
+.btn.small{min-height:44px;padding:6px 10px;font-size:.9rem}
 .btn[aria-pressed="true"]{background:var(--green-2);border-color:var(--green);color:var(--green)}
 nav.tabs{display:flex;gap:6px;overflow-x:auto;padding:12px 0 4px;scrollbar-width:none}
 nav.tabs button{white-space:nowrap}
@@ -51,7 +51,7 @@ label{display:block;font-weight:600;margin:10px 0 4px}
 input,select,textarea{width:100%;font:inherit;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);min-height:44px}
 .row{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
 .chips{display:flex;gap:8px;flex-wrap:wrap}
-.chip{border:1px solid var(--line);border-radius:999px;padding:8px 14px;cursor:pointer;background:var(--card);font-weight:600;min-height:40px}
+.chip{border:1px solid var(--line);border-radius:999px;padding:8px 14px;cursor:pointer;background:var(--card);font-weight:600;min-height:44px}
 .chip[aria-pressed="true"]{background:var(--green);color:#fff;border-color:var(--green)}
 .light{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
 .slot{border-radius:12px;padding:14px;border:1px solid var(--line)}
@@ -80,6 +80,7 @@ th{background:var(--green-2);color:var(--green);font-weight:700}
 .scroll{overflow-x:auto}
 .heat{display:grid;grid-template-columns:repeat(24,1fr);gap:3px;margin-top:8px}
 .heat div{height:34px;border-radius:5px;display:grid;place-items:center;font-size:.7rem;color:#1b1f1d}
+body.hc .heat div{color:#fff}
 .heat .lab{height:auto;font-size:.7rem;color:var(--mute);background:none}
 .route{border:1px solid var(--line);border-radius:12px;padding:14px;margin-top:10px}
 .route h4{margin:0 0 4px;font-size:1.05rem}
@@ -110,10 +111,10 @@ th{background:var(--green-2);color:var(--green);font-weight:700}
 <header class="top">
   <div class="bar">
     <a class="logo" href="#" aria-label="올팍 안심길 홈"><span class="mark">安</span>올팍 안심길<small>공공데이터로 미리 설계하는 올림픽공원</small></a>
-    <span class="tag" id="dataBadge" title="탑재 데이터 상태">데이터 상태 확인 중</span>
+    <span class="tag" id="dataBadge" role="status" aria-live="polite" title="탑재 데이터 상태">데이터 상태 확인 중</span>
     <div class="a11y" role="group" aria-label="접근성 설정">
-      <button class="btn small" id="fsM" aria-pressed="false" title="글자 크게">가<span style="font-size:1.15em">가</span></button>
-      <button class="btn small" id="fsL" aria-pressed="false" title="글자 아주 크게">가<span style="font-size:1.4em">가</span></button>
+      <button class="btn small" id="fsM" aria-pressed="false" aria-label="글자 크게" title="글자 크게">가<span style="font-size:1.15em">가</span></button>
+      <button class="btn small" id="fsL" aria-pressed="false" aria-label="글자 아주 크게" title="글자 아주 크게">가<span style="font-size:1.4em">가</span></button>
       <button class="btn small" id="hc" aria-pressed="false">고대비</button>
       <button class="btn small" id="tts" aria-pressed="false">🔊 읽어주기</button>
       <button class="btn small" id="lang" aria-pressed="false">EN</button>
@@ -123,16 +124,16 @@ th{background:var(--green-2);color:var(--green);font-weight:700}
 
 <div class="wrap">
   <nav class="tabs" role="tablist" aria-label="주요 기능">
-    <button class="btn" role="tab" aria-selected="true" data-tab="plan">① 방문 설계</button>
-    <button class="btn" role="tab" aria-selected="false" data-tab="park">② 주차</button>
-    <button class="btn" role="tab" aria-selected="false" data-tab="walk">③ 느린 산책길</button>
-    <button class="btn" role="tab" aria-selected="false" data-tab="ask">④ 물어보세요</button>
-    <button class="btn" role="tab" aria-selected="false" data-tab="lost">⑤ 유실물</button>
-    <button class="btn" role="tab" aria-selected="false" data-tab="data">⑥ 데이터·운영</button>
+    <button class="btn" role="tab" aria-selected="true" data-tab="plan" id="tabbtn-plan" aria-controls="tab-plan">① 방문 설계</button>
+    <button class="btn" role="tab" aria-selected="false" data-tab="park" id="tabbtn-park" aria-controls="tab-park">② 주차</button>
+    <button class="btn" role="tab" aria-selected="false" data-tab="walk" id="tabbtn-walk" aria-controls="tab-walk">③ 느린 산책길</button>
+    <button class="btn" role="tab" aria-selected="false" data-tab="ask" id="tabbtn-ask" aria-controls="tab-ask">④ 물어보세요</button>
+    <button class="btn" role="tab" aria-selected="false" data-tab="lost" id="tabbtn-lost" aria-controls="tab-lost">⑤ 유실물</button>
+    <button class="btn" role="tab" aria-selected="false" data-tab="data" id="tabbtn-data" aria-controls="tab-data">⑥ 데이터·운영</button>
   </nav>
 
   <!-- ① 방문 설계 -->
-  <section class="panel active" id="tab-plan" role="tabpanel">
+  <section class="panel active" id="tab-plan" role="tabpanel" aria-labelledby="tabbtn-plan">
     <div class="hero">
       <div class="card">
         <h2>오늘, 올림픽공원은 언제 가면 덜 붐빌까요?</h2>
@@ -177,7 +178,7 @@ th{background:var(--green-2);color:var(--green);font-weight:700}
   </section>
 
   <!-- ② 주차 -->
-  <section class="panel" id="tab-park" role="tabpanel">
+  <section class="panel" id="tab-park" role="tabpanel" aria-labelledby="tabbtn-park">
     <div class="grid2">
       <div class="card">
         <h2>주차장은 지금 어떤가요?</h2>
@@ -205,7 +206,7 @@ th{background:var(--green-2);color:var(--green);font-weight:700}
   </section>
 
   <!-- ③ 느린 산책길 -->
-  <section class="panel" id="tab-walk" role="tabpanel">
+  <section class="panel" id="tab-walk" role="tabpanel" aria-labelledby="tabbtn-walk">
     <div class="card">
       <h2>느린 산책길 3코스</h2>
       <p class="lead">경사가 완만하고 쉼터가 가까운 길만 골랐습니다. 계절 볼거리는 <b>수목정보·장미광장·생태갤러리</b> 데이터에서, 잔디 개방 여부는 <b>잔디시설정보</b>에서 가져옵니다.</p>
@@ -220,7 +221,7 @@ th{background:var(--green-2);color:var(--green);font-weight:700}
   </section>
 
   <!-- ④ 물어보세요 -->
-  <section class="panel" id="tab-ask" role="tabpanel">
+  <section class="panel" id="tab-ask" role="tabpanel" aria-labelledby="tabbtn-ask">
     <div class="card">
       <h2>물어보세요 (근거 붙은 답)</h2>
       <p class="lead">기관의 <b>자주 묻는 질문</b>, <b>공지사항</b>, <b>올팍소식</b>, <b>운영현황</b> 데이터에서만 답을 찾고, 답마다 <b>어느 데이터의 몇 번 기록</b>인지 근거 카드를 붙입니다. 데이터에 없는 질문은 "모른다"고 말하고 담당 연락처를 안내합니다.</p>
@@ -231,19 +232,19 @@ th{background:var(--green-2);color:var(--green);font-weight:700}
   </section>
 
   <!-- ⑤ 유실물 -->
-  <section class="panel" id="tab-lost" role="tabpanel">
+  <section class="panel" id="tab-lost" role="tabpanel" aria-labelledby="tabbtn-lost">
     <div class="card">
       <h2>유실물 찾기·알림</h2>
       <p class="lead">공연 뒤에 분실물이 가장 많이 접수됩니다. 기관의 <b>유실물 정보</b>(접수일·물품명·수량·습득장소)에서 날짜와 키워드로 바로 찾고, 등록되면 알림을 받습니다.</p>
       <div class="row"><div><label for="lostDate">분실 날짜(이후 접수분 표시)</label><input type="date" id="lostDate"></div><div><label for="lostKw">물품 키워드</label><input id="lostKw" placeholder="예) 지갑, 이어폰, 우산"></div></div>
       <div style="margin-top:10px;display:flex;gap:8px"><button class="btn primary" id="lostGo">찾기</button><button class="btn" id="lostSub">새 접수 알림 받기</button></div>
-      <div id="lostList"></div>
+      <div class="notice" style="margin-top:12px">아래 목록은 데이터 구조를 보여 주는 <b>예시 데이터</b>입니다. 정식 서비스에서는 유실물 정보 API(15038496)를 매시간 수집해 실제 접수 목록으로 바뀝니다.</div><div id="lostList"></div>
       <div class="src">출처: 한국체육산업개발주식회사_올림픽공원 및 미사경정공원 유실물 정보 (오픈API, ID 15038496). 아래 목록은 데이터 구조를 보여 주는 <span class="tag sample">예시</span>이며, 정식 서비스에서는 API를 매시간 수집합니다.</div>
     </div>
   </section>
 
   <!-- ⑥ 데이터·운영 -->
-  <section class="panel" id="tab-data" role="tabpanel">
+  <section class="panel" id="tab-data" role="tabpanel" aria-labelledby="tabbtn-data">
     <div class="card">
       <h2>이 서비스가 엮는 공공데이터</h2>
       <p class="lead">한국체육산업개발(주) 개방 데이터 <b>20종</b>과 타 기관 데이터 <b>3종</b>. 어떤 화면에서 어떤 데이터를 쓰는지 모두 공개합니다.</p>
@@ -289,7 +290,8 @@ th{background:var(--green-2);color:var(--green);font-weight:700}
 const VENUES = { // 올림픽공원 공연장 안내 자료 기준 좌석 규모
   'KSPO DOME': 15000, 'SK핸드볼경기장': 5000, '올림픽홀': 3000, '우리금융아트홀': 1184, 'K-아트홀': 493, '뮤즈라이브': 237, '88잔디마당': 8000, '수변무대': 1500
 };
-// 시연용 공연 일정: 언론 보도로 공개된 2026.12~2027.2 KSPO DOME 일정. 시작시각은 가정(18:00). 정식 서비스는 공연정보 API(ID 3037877)에서 자동 수집.
+// 시연용 공연 일정: 마리끌레르 코리아 기사(2026.11, KSPO DOME 연말연시 일정)에 공개된 2026.12~2027.2 KSPO DOME 일정. 시작시각은 가정(18:00). 정식 서비스는 공연정보 API(ID 3037877)에서 자동 수집.
+const EVENTS_SRC = 'https://www.marieclairekorea.com/?p=574195';
 const EVENTS = [
   {d:['2026-12-04','2026-12-05','2026-12-06'], t:'이승철 데뷔 40주년 콘서트', v:'KSPO DOME', s:'18:00'},
   {d:['2026-12-18','2026-12-19','2026-12-20'], t:'DAY6 연말 콘서트', v:'KSPO DOME', s:'18:00'},
@@ -329,19 +331,19 @@ const CATALOG = [
   ['비정형데이터_생태갤러리 (15160326)','파일','③ 계절 볼거리','사진 233장(설명은 244건)'],
   ['잔디시설정보 (15143220)','파일·연간','③ 잔디 개방 여부','8행, 7개 장소 개방·출입금지 기간'],
   ['자주 묻는 질문정보 (15089962)','파일·연간','④ 근거 Q&A','49행, 3개 카테고리'],
-  ['공지사항 (15100882) · 올팍소식 (15100884)','오픈API','④ 최신 공지 답변','올팍소식 1,716건(2025.6)'],
+  ['공지사항 (15100882)','오픈API','④ 최신 공지 답변','기관 공지 전체'],
+  ['올팍소식 (15100884)','오픈API','④ 최신 소식 답변','1,716건(2025.6)'],
   ['유실물 정보 (15038496)','오픈API','⑤ 유실물','384건(2025.6), 접수일·물품·수량·장소'],
   ['올림픽공원 교육강좌정보 (15029122)','오픈API','① 그날 프로그램','평생교육 강좌'],
-  ['올림픽공원 핫뉴스 정보 (15090715)','파일·반기','① 행사 배너','126행, 시작일 2022.6~2026.6'],
   ['기상청 단기예보 (타 기관)','오픈API','① 날씨 조언','폭염·강우 시 코스 전환'],
   ['서울시 공영주차장 실시간 (타 기관)','오픈API','② 만차 대안','인근 공영주차장'],
   ['한국관광공사 무장애 여행정보 (타 기관)','오픈API','③ 접근성 항목','경사로·화장실 항목 표준'],
 ];
 const QUALITY = [
-  ['입출차 정보 2024.7','연속 중복 21,895행 (행 구분 번호 없음) · 장기주차 출차 누락','중복 제거 후 집계, 출차 누락은 "장기주차"로 분류'],
+  ['입출차 정보 2024.7','동일값 연속 행 21,895행(행 구분 번호가 없어 중복인지 판별 불가) · 장기주차 출차 누락','동일값 행 처리 규칙을 명시한 뒤 집계, 출차 누락은 "장기주차"로 분류'],
   ['주차장 혼잡도 정보','월간 주기이나 2026.2 이후 기록이 월 0~7건','최근 60일 기록이 없으면 화면에 "기록 없음" 표시, 월간 보고서에 지연 알림'],
   ['공연정보','시작·종료 시각 항목 없음','저녁 18시 가정값 사용, 대관정보와 교차 확인'],
-  ['핫뉴스 정보','포털 설명문이 다른 데이터(정보목록)와 동일','설명 수정 제안 자동 생성'],
+  ['월별주차현황','포털 설명은 2023년 1~12월까지라고 적혀 있으나 파일은 2025.12까지 수록(설명 갱신 지연 24개월)','설명 갱신 제안 자동 생성'],
   ['생태갤러리','설명 244건 vs 압축파일 233장','건수 불일치 기록'],
 ];
 const LOST_SAMPLE = [
@@ -366,6 +368,7 @@ let lang = 'ko', ttsOn = false;
 const $ = s => document.querySelector(s);
 const $$ = s => Array.from(document.querySelectorAll(s));
 const fmt = n => (n||0).toLocaleString('ko-KR');
+const esc = v => String(v==null?'':v).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function say(t){ $('#live').textContent = t; if(ttsOn && 'speechSynthesis' in window){ speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(t); u.lang = 'ko-KR'; u.rate = 0.95; speechSynthesis.speak(u);} }
 
 /* ============================ 접근성 ============================ */
@@ -382,7 +385,7 @@ $$('#who .chip').forEach(c => c.onclick = () => c.setAttribute('aria-pressed', c
 /* ============================ ① 방문 설계 ============================ */
 const todayStr = (d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`)(new Date());
 $('#date').value = todayStr; $('#lostDate').value = todayStr;
-function eventsOn(d){ const out=[]; EVENTS.forEach(e=>{ if(e.d.includes(d)) out.push({t:e.t,v:e.v,s:e.s,src:'언론 보도(예시)'}); }); USER_EVENTS.forEach(e=>{ if(e.d===d) out.push({...e,src:'직접 입력'}); }); return out; }
+function eventsOn(d){ const out=[]; EVENTS.forEach(e=>{ if(e.d.includes(d)) out.push({t:e.t,v:e.v,s:e.s,src:'언론 보도 기준 예시'}); }); USER_EVENTS.forEach(e=>{ if(e.d===d) out.push({...e,src:'직접 입력'}); }); return out; }
 function baseScores(d){
   const wd = new Date(d+'T00:00:00').getDay(); const weekend = (wd===0||wd===6);
   // 실데이터(입출차 2024.7)가 있으면 시간대별 입차 비중으로 기준선을 만든다.
@@ -394,7 +397,7 @@ function score(d){
   reasons.push(`${weekend?'주말':'평일'} 기본 패턴: ${basis}.`);
   evs.forEach(e=>{ const cap = VENUES[e.v]||2000; const add = Math.round(45*cap/15000); const h = parseInt((e.s||'18:00').slice(0,2)); const main = h>=17?2:(h>=12?1:0); s[main]+=add; if(main>0) s[main-1]+=Math.round(add*0.35); reasons.push(`${e.t} (${e.v}, 좌석 약 ${fmt(cap)}석, ${e.s} 시작 ${e.s==='18:00'?'가정':''}) → ${['오전','낮','저녁'][main]} +${add}점, 앞 시간대 +${Math.round(add*0.35)}점(입장 대기·주차 선점).`); });
   if(!evs.length) reasons.push('공연·대형 행사 정보 없음: 기본 패턴만 반영했습니다.');
-  const month = parseInt(d.slice(5,7)); if(D.monthly && !D.monthly.sample){ const yrs = D.monthly.items.filter(x=>x.place==='올림픽공원'); const byM={}; yrs.forEach(x=>{byM[x.m]=(byM[x.m]||0)+x.n}); const avg = Object.values(byM).reduce((a,b)=>a+b,0)/Object.keys(byM).length; const r = (byM[month]||avg)/avg; for(let i=0;i<3;i++) s[i]=Math.round(s[i]*(0.8+0.4*Math.min(1.5,Math.max(0.5,r)))); reasons.push(`${month}월 계절 보정 ×${(0.8+0.4*Math.min(1.5,Math.max(0.5,r))).toFixed(2)} (월별주차현황 2023~2025 올림픽공원 평균 대비).`); }
+  const month = parseInt(d.slice(5,7)); if(D.monthly && !D.monthly.sample){ const yrs = D.monthly.items.filter(x=>x.place==='올림픽공원'); const byM={}; yrs.forEach(x=>{byM[x.m]=(byM[x.m]||0)+x.n}); const avg = Object.values(byM).reduce((a,b)=>a+b,0)/Object.keys(byM).length; const r = (byM[month]||avg)/avg; const M=0.8+0.4*(Math.min(1.5,Math.max(0.5,r))-0.5); for(let i=0;i<3;i++) s[i]=Math.round(s[i]*M); reasons.push(`${month}월 계절 계수 ×${M.toFixed(2)} (월별주차현황 2023~2025 올림픽공원 월평균 대비, 0.8~1.2 범위).`); }
   return {s: s.map(x=>Math.min(100,x)), evs, reasons, weekend};
 }
 function grade(x){ return x<35?['g','여유']:(x<65?['y','보통']:['r','혼잡']); }
@@ -404,7 +407,7 @@ $('#go').onclick = () => {
   const names=['오전 06~12시','낮 12~17시','저녁 17~22시']; const best = r.s.indexOf(Math.min(...r.s));
   $('#lights').innerHTML = r.s.map((x,i)=>{const [c,l]=grade(x); return `<div class="slot ${c}"><div>${names[i]}${i===best?'<span class="tag ok">추천</span>':''}</div><div class="lv">${l}</div><div class="meter"><i style="width:${x}%"></i></div><small>혼잡 점수 ${x}/100</small></div>`}).join('');
   $('#reasons').innerHTML = r.reasons.map(x=>`<li>${x}</li>`).join('');
-  $('#evList').innerHTML = r.evs.length? r.evs.map(e=>`<div class="ev"><b>${e.s}</b><span>${e.t} · ${e.v}</span><span class="tag ${e.src==='직접 입력'?'':'sample'}">${e.src}</span></div>`).join('') : '<p class="mini">등록된 공연·행사가 없습니다. 정식 서비스에서는 공연정보·대관정보 API를 매시간 수집해 자동으로 채웁니다.</p>';
+  $('#evList').innerHTML = r.evs.length? r.evs.map(e=>`<div class="ev"><b>${e.s}</b><span>${e.t} · ${e.v}</span><span class="tag ${e.src==='직접 입력'?'':'sample'}">${e.src}</span>${e.src!=='직접 입력'?`<a class="mini" href="${EVENTS_SRC}" target="_blank" rel="noopener">출처</a>`:''}</div>`).join('') : '<p class="mini">등록된 공연·행사가 없습니다. 정식 서비스에서는 공연정보·대관정보 API를 매시간 수집해 자동으로 채웁니다.</p>';
   const tips=[]; const hot = r.s[2]>=65 || r.s[1]>=65;
   if(who.includes('wheel')||who.includes('stroller')){ tips.push(`${names[best]}에 도착해 <b>${hot?'공연장에서 먼 출입구':'가까운 출입구'}</b>로 들어오세요. 턱 없는 길은 ③ 느린 산책길의 A·B 코스를 권합니다.`); if(mode==='car') tips.push('장애인 주차구역은 주차장 입구 쪽 첫 열입니다. 공연일에는 공연 3시간 전 도착을 권합니다.'); }
   if(who.includes('senior')) tips.push('벤치·화장실이 가까운 A 코스(평화의 광장 주변)를 권합니다. 폭염·한파 예보가 있으면 B 코스(실내 쉼터)로 바꾸세요.');
@@ -427,7 +430,7 @@ function renderPark(){
   if(c.sample){ $('#parkLatest').innerHTML = `<div class="notice">아직 실데이터 CSV가 탑재되지 않았습니다. ⑥ 데이터·운영에서 "주차장 혼잡도 정보" CSV를 불러오면 구역별 최근 상태와 시간대 패턴이 채워집니다. 구조: 일련번호·주차장아이디·주차구역(P1~P13)·혼잡도(원활/혼잡/만차)·등록일·등록시간.</div>`; $('#heat').innerHTML=''; $('#parkSrc').textContent='출처: 주차장 혼잡도 정보(15164156), 실시간 주차현황(15168686)'; }
   else {
     const lv = {'원활':'ok','혼잡':'warn','만차':''};
-    $('#parkLatest').innerHTML = `<div class="ok-box">실데이터 ${fmt(c.n)}건 (${c.period[0]} ~ ${c.period[1]}) 기준, 구역별 마지막 기록</div><div class="scroll"><table><thead><tr><th>주차구역</th><th>마지막 상태</th><th>기록 시각</th><th>누적 만차/혼잡/원활</th></tr></thead><tbody>${c.latest.map(z=>{const bz=c.by_zone[z.zone]||{}; return `<tr><td><b>${z.zone}</b></td><td><span class="tag ${lv[z.level]||''}">${z.level}</span></td><td>${z.date} ${z.time}</td><td>${bz['만차']||0} / ${bz['혼잡']||0} / ${bz['원활']||0}</td></tr>`}).join('')}</tbody></table></div><p class="mini">기록은 담당자가 상황 변화 시 남긴 것이라 '실시간'은 아닙니다. 정식 서비스는 실시간 주차현황 API(15168686)를 5분 간격으로 읽어 이 표를 갱신합니다.</p>`;
+    $('#parkLatest').innerHTML = `<div class="ok-box">실데이터 ${fmt(c.n)}건 (${c.period[0]} ~ ${c.period[1]}) 기준, 구역별 마지막 기록</div><div class="scroll"><table><thead><tr><th>주차구역</th><th>마지막 상태</th><th>기록 시각</th><th>누적 만차/혼잡/원활</th></tr></thead><tbody>${c.latest.map(z=>{const bz=c.by_zone[z.zone]||{}; return `<tr><td><b>${esc(z.zone)}</b></td><td><span class="tag ${lv[z.level]||''}">${esc(z.level)}</span></td><td>${esc(z.date)} ${esc(z.time)}</td><td>${bz['만차']||0} / ${bz['혼잡']||0} / ${bz['원활']||0}</td></tr>`}).join('')}</tbody></table></div><p class="mini">기록은 담당자가 상황 변화 시 남긴 것이라 '실시간'은 아닙니다. 정식 서비스는 실시간 주차현황 API(15168686)를 5분 간격으로 읽어 이 표를 갱신합니다.</p>`;
     $('#parkSrc').textContent = `출처: 한국체육산업개발주식회사_주차장 혼잡도 정보(15164156, ${c.file})`;
     const mx = Math.max(1,...c.hours.map(h=>h.n));
     $('#heat').innerHTML = c.hours.map(h=>{const full = h.n? (h['만차']+0.5*h['혼잡'])/h.n : 0; const a = h.n? 0.15+0.85*full : 0.04; return `<div title="${h.h}시: 기록 ${h.n}건, 만차 ${h['만차']} 혼잡 ${h['혼잡']} 원활 ${h['원활']}" style="background:rgba(178,58,58,${a.toFixed(2)})">${h.h}</div>`}).join('');
@@ -440,10 +443,10 @@ function renderPark(){
 
 /* ============================ ③ 느린 산책길 ============================ */
 function renderRoutes(){ const season=$('#season').value, need=$('#need').value; const sorted=[...ROUTES].sort((a,b)=>b[need]-a[need]);
-  $('#routes').innerHTML = sorted.map((r,i)=>`<div class="route"><h4>${i===0?'<span class="tag ok" style="margin:0 6px 0 0">추천</span>':''}${r.id}. ${r.name} <span class="mini">${r.km} · ${r.time}</span></h4><div class="steps">${r.steps.map((s,j)=>`<span>${s}</span>${j<r.steps.length-1?'<i>→</i>':''}`).join('')}</div><p style="margin:6px 0">${r.why}</p><p style="margin:6px 0"><b>이 계절 볼거리</b> ${r.season[season]}</p><div class="pill-list"><span>평지 ${'●'.repeat(r.flat)}${'○'.repeat(5-r.flat)}</span><span>그늘 ${'●'.repeat(r.shade)}${'○'.repeat(5-r.shade)}</span><span>실내 쉼터 ${'●'.repeat(r.indoor)}${'○'.repeat(5-r.indoor)}</span></div></div>`).join('') + `<p class="src">거리·시간은 지도 기준 추정치이며 2027년 상반기 교통약자 이용자와 함께 실측해 확정합니다. 계절 볼거리 출처: 수목정보(15024888), 장미광장(15056986), 생태공원 갤러리(15056581), 비정형데이터_생태갤러리(15160326).</p>`;
+  $('#routes').innerHTML = sorted.map((r,i)=>`<div class="route"><h4>${i===0?'<span class="tag ok" style="margin:0 6px 0 0">추천</span>':''}${r.id}. ${r.name} <span class="mini">${r.km} · ${r.time}</span><span class="tag sample">거리·시간 추정</span></h4><div class="steps">${r.steps.map((s,j)=>`<span>${s}</span>${j<r.steps.length-1?'<i>→</i>':''}`).join('')}</div><p style="margin:6px 0">${r.why}</p><p style="margin:6px 0"><b>이 계절 볼거리</b> ${r.season[season]}</p><div class="pill-list"><span>평지 ${'●'.repeat(r.flat)}${'○'.repeat(5-r.flat)}</span><span>그늘 ${'●'.repeat(r.shade)}${'○'.repeat(5-r.shade)}</span><span>실내 쉼터 ${'●'.repeat(r.indoor)}${'○'.repeat(5-r.indoor)}</span></div></div>`).join('') + `<p class="src">거리·시간은 지도 기준 추정치이며 2027년 상반기 교통약자 이용자와 함께 실측해 확정합니다. 계절 볼거리 출처: 수목정보(15024888), 장미광장(15056986), 생태공원 갤러리(15056581), 비정형데이터_생태갤러리(15160326).</p>`;
   const l = D.lawn||{sample:true};
   if(l.sample) $('#lawn').innerHTML = `<p class="mini">잔디시설정보(15143220) CSV를 불러오면 나홀로나무·피크닉장·가족놀이동산·88잔디마당·지구촌공원·전시마당·소마미술관의 개방기간이 표로 표시됩니다. (포털 설명 기준: 연중 상시개방 / 06-01~10-31 개방 / 11-01~익년 05-31 출입금지)</p>`;
-  else $('#lawn').innerHTML = `<div class="scroll"><table><thead><tr><th>장소</th><th>구분</th><th>기간</th></tr></thead><tbody>${l.items.map(x=>`<tr><td><b>${x.place}</b></td><td>${x.kind}</td><td>${x.detail}</td></tr>`).join('')}</tbody></table></div><p class="mini">출처: 잔디시설정보(15143220, ${l.file}) ${l.n}행</p>`;
+  else $('#lawn').innerHTML = `<div class="scroll"><table><thead><tr><th>장소</th><th>구분</th><th>기간</th></tr></thead><tbody>${l.items.map(x=>`<tr><td><b>${esc(x.place)}</b></td><td>${esc(x.kind)}</td><td>${esc(x.detail)}</td></tr>`).join('')}</tbody></table></div><p class="mini">출처: 잔디시설정보(15143220, ${l.file}) ${l.n}행</p>`;
 }
 $('#season').onchange = renderRoutes; $('#need').onchange = renderRoutes;
 (function(){ const m=new Date().getMonth()+1; $('#season').value = m<=2||m===12?'winter':(m<=5?'spring':(m<=8?'summer':'autumn')); })();
@@ -456,7 +459,7 @@ function faqItems(){ return (D.faq && !D.faq.sample)? D.faq.items : FAQ_FALLBACK
 function ask(q){ if(!q.trim()) return; let qq=q; Object.keys(SYN).forEach(k=>{ if(q.includes(k)) qq += ' '+SYN[k]; }); const items = faqItems().map(it=>({it, s: 0.65*sim(qq, it.q)+0.35*sim(qq, it.a)})).sort((a,b)=>b.s-a.s).filter(x=>x.s>0.08).slice(0,3);
   const real = D.faq && !D.faq.sample;
   if(!items.length){ $('#answers').innerHTML = `<div class="faq-item"><div class="q">이 질문은 기관 데이터에서 찾지 못했습니다.</div><div class="a">지어내지 않습니다. 한국체육산업개발(주) 디지털혁신팀 02-2180-3504 또는 올림픽공원 안내로 문의해 주세요. 이 질문은 "자주 묻는 질문에 없는 질문" 로그에 기록되어 월간 보고서로 기관에 전달됩니다.</div></div>`; say('기관 데이터에서 답을 찾지 못했습니다.'); return; }
-  $('#answers').innerHTML = items.map(({it,s},i)=>`<div class="faq-item"><div class="q">${i===0?'<span class="tag ok" style="margin:0 6px 0 0">가장 가까운 답</span>':''}${it.q}${it.sample?'<span class="tag sample">예시</span>':''}</div><div class="a">${it.a}</div><div class="evidence"><b>근거</b> ${real? `자주 묻는 질문정보(15089962) 순번 ${it.no} · 일련번호 ${it.id} · 카테고리 ${it.cat} · 등록일 ${it.date}` : `실데이터 CSV 미탑재 상태의 예시 답변 (${it.date}). CSV를 불러오면 49건의 실제 FAQ로 바뀝니다.`} · 일치도 ${(s*100).toFixed(0)}%</div></div>`).join('');
+  $('#answers').innerHTML = items.map(({it,s},i)=>`<div class="faq-item"><div class="q">${i===0?'<span class="tag ok" style="margin:0 6px 0 0">가장 가까운 답</span>':''}${esc(it.q)}${it.sample?'<span class="tag sample">예시</span>':''}</div><div class="a">${esc(it.a)}</div><div class="evidence"><b>근거</b> ${real? `자주 묻는 질문정보(15089962) 순번 ${esc(it.no)} · 일련번호 ${esc(it.id)} · 카테고리 ${esc(it.cat)} · 등록일 ${esc(it.date)}` : `실데이터 CSV 미탑재 상태의 예시 답변 (${it.date}). CSV를 불러오면 49건의 실제 FAQ로 바뀝니다.`} · 일치도 ${(s*100).toFixed(0)}%</div></div>`).join('');
   say(items[0].it.q + '. ' + items[0].it.a);
 }
 $('#ask').onclick = () => ask($('#q').value); $('#q').onkeydown = e => { if(e.key==='Enter') ask($('#q').value); };
@@ -464,7 +467,7 @@ $('#ask').onclick = () => ask($('#q').value); $('#q').onkeydown = e => { if(e.ke
 
 /* ============================ ⑤ 유실물 ============================ */
 function renderLost(){ const d=$('#lostDate').value, kw=($('#lostKw').value||'').trim(); const rows = LOST_SAMPLE.filter(x=>(!d||x.date>=d)&&(!kw||x.item.includes(kw)||x.where.includes(kw)));
-  $('#lostList').innerHTML = rows.length? `<div class="scroll"><table><thead><tr><th>접수일</th><th>물품명</th><th>수량</th><th>습득장소</th></tr></thead><tbody>${rows.map(x=>`<tr><td>${x.date}</td><td><b>${x.item}</b> <span class="tag sample">예시</span></td><td>${x.n}</td><td>${x.where}</td></tr>`).join('')}</tbody></table></div>` : `<p class="mini">조건에 맞는 접수가 없습니다. 알림을 신청하면 새 접수가 등록될 때 알려 드립니다.</p>`; }
+  $('#lostList').innerHTML = rows.length? `<div class="scroll"><table><thead><tr><th>접수일</th><th>물품명</th><th>수량</th><th>습득장소</th></tr></thead><tbody>${rows.map(x=>`<tr><td>${esc(x.date)}</td><td><b>${esc(x.item)}</b> <span class="tag sample">예시</span></td><td>${x.n}</td><td>${esc(x.where)}</td></tr>`).join('')}</tbody></table></div>` : `<p class="mini">조건에 맞는 접수가 없습니다. 알림을 신청하면 새 접수가 등록될 때 알려 드립니다.</p>`; }
 $('#lostGo').onclick = renderLost; $('#lostSub').onclick = () => { alert('정식 서비스에서는 이메일 또는 카카오 알림톡으로 "키워드 + 날짜 이후 접수" 조건의 새 유실물을 알려 드립니다. (프로토타입에서는 화면 안내만 제공)'); };
 
 /* ============================ ⑥ 데이터·운영 ============================ */
@@ -473,7 +476,7 @@ function renderData(){ $('#catalog tbody').innerHTML = CATALOG.map((r,i)=>`<tr><
   let n=0; const got=[]; ['congestion','faq','monthly','lawn','events_en','inout'].forEach(k=>{ if(D[k]&&!D[k].sample){ n+=D[k].n||0; got.push(k);} }); $('#k3').textContent = fmt(n); const b=$('#dataBadge'); if(n){ b.textContent=`실데이터 ${fmt(n)}행 탑재 (${(D.meta&&D.meta.built)||''})`; b.classList.add('ok'); } else { b.textContent='표본 모드 (실데이터 CSV 미탑재)'; b.classList.add('warn'); } }
 
 /* ============================ 영문 모드(영문 공연정보) ============================ */
-function renderEventsEn(){ const e=D.events_en; if(lang==='en'){ if(e && !e.sample){ $('#evList').insertAdjacentHTML('afterbegin', `<div class="ok-box">English performance list (dataset 15149169, ${e.n} rows). Latest: ${e.items.slice(0,5).map(x=>`<a href="${x.url}" target="_blank" rel="noopener">${x.title}</a> (${x.date})`).join(' · ')}</div>`); } else { $('#today').insertAdjacentHTML('beforeend', `<p class="mini">EN mode: loads "English Performance Information" (15149169) when the CSV is present. Visit-planning, parking and route screens are translated in the full service.</p>`); } } }
+function renderEventsEn(){ const e=D.events_en; document.documentElement.lang = lang==='en'?'en':'ko'; const old=document.getElementById('enNote'); if(old) old.remove(); if(lang!=='en') return; const html = (e && !e.sample)? `<div class="ok-box" id="enNote"><b>EN</b> English performance list (dataset 15149169, ${e.n} rows). Latest: ${e.items.slice(0,6).map(x=>`<a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.title)}</a> (${esc(x.date)})`).join(' · ')}</div>` : `<p class="mini" id="enNote"><b>EN</b> English mode shows the "English Performance Information" dataset (15149169) when loaded. Full UI translation is scheduled for 2027.</p>`; $('#today').insertAdjacentHTML('beforeend', html); }
 
 /* ============================ CSV 불러오기(브라우저 내 처리) ============================ */
 $('#csv').onchange = async e => { for(const f of e.target.files){ const buf = await f.arrayBuffer(); let txt; try{ txt = new TextDecoder('euc-kr').decode(buf); if(/�/.test(txt.slice(0,2000))) throw 0; }catch(_){ txt = new TextDecoder('utf-8').decode(buf); } const rows = parseCSV(txt); const h = rows[0].map(x=>x.trim().replace(/^﻿/,'')); const idx = Object.fromEntries(h.map((x,i)=>[x,i])); const body = rows.slice(1).filter(r=>r.some(x=>x&&x.trim()));
