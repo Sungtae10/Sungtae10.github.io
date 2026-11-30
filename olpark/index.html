@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>올팍 안심길 | 공공데이터로 미리 설계하는 올림픽공원 방문</title>
+<meta name="description" content="한국체육산업개발(주) 공공데이터를 엮어 교통약자와 가족 방문객이 덜 붐비는 시간, 주차, 느린 산책길, 근거 있는 답을 한 화면에서 확인하는 서비스">
+<link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+:root{
+  --fs:16px; --bg:#f6f7f4; --card:#ffffff; --ink:#1b1f1d; --mute:#5c655f; --line:#dfe4df;
+  --green:#1f6f5b; --green-2:#e3f1ec; --amber:#b8860b; --amber-2:#fff4d6; --red:#b23a3a; --red-2:#fde7e7;
+  --blue:#25527a; --blue-2:#e6eef6; --radius:14px; --shadow:0 1px 2px rgba(0,0,0,.05), 0 6px 20px rgba(20,40,30,.06);
+}
+html{font-size:var(--fs)}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;background:var(--bg);color:var(--ink);line-height:1.55;word-break:keep-all}
+body.hc{--bg:#000;--card:#111;--ink:#fff;--mute:#ffd;--line:#777;--green:#7cf2c5;--green-2:#0e2b22;--amber:#ffd36b;--amber-2:#3a2d00;--red:#ff8a8a;--red-2:#3b0f0f;--blue:#9ec5ff;--blue-2:#0d2238}
+a{color:var(--blue)}
+.wrap{max-width:1080px;margin:0 auto;padding:0 16px 64px}
+header.top{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:1px solid var(--line)}
+header .bar{max-width:1080px;margin:0 auto;display:flex;align-items:center;gap:12px;padding:10px 16px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.25rem;color:var(--green);text-decoration:none}
+.logo .mark{width:34px;height:34px;border-radius:10px;background:var(--green);color:#fff;display:grid;place-items:center;font-size:1rem}
+.logo small{font-weight:500;color:var(--mute);font-size:.8rem;margin-left:4px}
+.a11y{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap}
+.btn{appearance:none;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:10px 14px;font:inherit;font-weight:600;cursor:pointer;min-height:44px}
+.btn:hover{border-color:var(--green)}
+.btn.primary{background:var(--green);color:#fff;border-color:var(--green)}
+.btn.small{min-height:36px;padding:6px 10px;font-size:.9rem}
+.btn[aria-pressed="true"]{background:var(--green-2);border-color:var(--green);color:var(--green)}
+nav.tabs{display:flex;gap:6px;overflow-x:auto;padding:12px 0 4px;scrollbar-width:none}
+nav.tabs button{white-space:nowrap}
+nav.tabs button[aria-selected="true"]{background:var(--green);color:#fff;border-color:var(--green)}
+.hero{display:grid;grid-template-columns:1.3fr 1fr;gap:18px;margin:14px 0 18px}
+@media (max-width:820px){.hero{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:18px}
+.card h2{margin:0 0 6px;font-size:1.2rem}
+.card h3{margin:14px 0 6px;font-size:1.02rem}
+.lead{font-size:1.05rem;color:var(--mute);margin:0}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:14px}
+@media (max-width:640px){.kpis{grid-template-columns:repeat(2,1fr)}}
+.kpi{background:var(--green-2);border-radius:12px;padding:12px}
+.kpi b{display:block;font-size:1.35rem;color:var(--green)}
+.kpi span{font-size:.85rem;color:var(--mute)}
+.panel{display:none}
+.panel.active{display:block}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media (max-width:820px){.grid2{grid-template-columns:1fr}}
+label{display:block;font-weight:600;margin:10px 0 4px}
+input,select,textarea{width:100%;font:inherit;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);min-height:44px}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{border:1px solid var(--line);border-radius:999px;padding:8px 14px;cursor:pointer;background:var(--card);font-weight:600;min-height:40px}
+.chip[aria-pressed="true"]{background:var(--green);color:#fff;border-color:var(--green)}
+.light{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
+.slot{border-radius:12px;padding:14px;border:1px solid var(--line)}
+.slot .lv{font-weight:800;font-size:1.25rem}
+.slot.g{background:var(--green-2);border-color:var(--green)}.slot.g .lv{color:var(--green)}
+.slot.y{background:var(--amber-2);border-color:var(--amber)}.slot.y .lv{color:var(--amber)}
+.slot.r{background:var(--red-2);border-color:var(--red)}.slot.r .lv{color:var(--red)}
+.slot.g .bar{color:var(--green)}.slot.y .bar{color:var(--amber)}.slot.r .bar{color:var(--red)}
+.slot small{display:block;color:var(--mute);margin-top:4px}
+.bar{height:8px;border-radius:6px;background:rgba(0,0,0,.08);overflow:hidden;margin-top:8px}
+.bar i{display:block;height:100%;background:currentColor}
+.reason{margin:8px 0 0;padding-left:18px}
+.reason li{margin:3px 0}
+.ev{display:flex;gap:10px;align-items:center;padding:10px;border:1px dashed var(--line);border-radius:10px;margin:6px 0}
+.ev b{min-width:80px}
+.tag{display:inline-block;font-size:.78rem;padding:2px 8px;border-radius:999px;background:var(--blue-2);color:var(--blue);font-weight:700;margin-left:6px;vertical-align:middle}
+.tag.warn{background:var(--amber-2);color:var(--amber)}
+.tag.ok{background:var(--green-2);color:var(--green)}
+.tag.sample{background:#eee;color:#555}
+body.hc .tag.sample{background:#333;color:#ddd}
+.evidence{margin-top:10px;border-left:4px solid var(--green);background:var(--green-2);padding:10px 12px;border-radius:0 10px 10px 0;font-size:.92rem}
+.evidence b{color:var(--green)}
+table{width:100%;border-collapse:collapse;font-size:.93rem}
+th,td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertical-align:top}
+th{background:var(--green-2);color:var(--green);font-weight:700}
+.scroll{overflow-x:auto}
+.heat{display:grid;grid-template-columns:repeat(24,1fr);gap:3px;margin-top:8px}
+.heat div{height:34px;border-radius:5px;display:grid;place-items:center;font-size:.7rem;color:#1b1f1d}
+.heat .lab{height:auto;font-size:.7rem;color:var(--mute);background:none}
+.route{border:1px solid var(--line);border-radius:12px;padding:14px;margin-top:10px}
+.route h4{margin:0 0 4px;font-size:1.05rem}
+.steps{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:8px 0}
+.steps span{background:var(--blue-2);color:var(--blue);padding:6px 10px;border-radius:8px;font-weight:600}
+.steps i{color:var(--mute);font-style:normal}
+.faq-item{padding:12px;border:1px solid var(--line);border-radius:12px;margin-top:10px}
+.faq-item .q{font-weight:800}
+.faq-item .a{margin-top:6px}
+.src{font-size:.82rem;color:var(--mute);margin-top:8px}
+.foot{margin-top:24px;font-size:.85rem;color:var(--mute);text-align:center}
+.notice{background:var(--amber-2);border:1px solid var(--amber);border-radius:10px;padding:10px 12px;font-size:.92rem;margin:10px 0}
+.ok-box{background:var(--green-2);border:1px solid var(--green);border-radius:10px;padding:10px 12px;font-size:.92rem;margin:10px 0}
+.sr-only{position:absolute;left:-9999px}
+.cols3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+@media (max-width:820px){.cols3{grid-template-columns:1fr}}
+.mini{font-size:.86rem;color:var(--mute)}
+.pill-list{display:flex;flex-wrap:wrap;gap:6px}
+.pill-list span{border:1px solid var(--line);border-radius:999px;padding:4px 10px;font-size:.85rem}
+.uploader{border:2px dashed var(--line);border-radius:12px;padding:14px;text-align:center}
+.uploader input{display:none}
+.timeline{list-style:none;padding:0;margin:8px 0}
+.timeline li{display:grid;grid-template-columns:120px 1fr;gap:10px;padding:8px 0;border-bottom:1px dashed var(--line)}
+.timeline li b{color:var(--green)}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="bar">
+    <a class="logo" href="#" aria-label="올팍 안심길 홈"><span class="mark">安</span>올팍 안심길<small>공공데이터로 미리 설계하는 올림픽공원</small></a>
+    <div class="a11y" role="group" aria-label="접근성 설정">
+      <button class="btn small" id="fsM" aria-pressed="false" title="글자 크게">가<span style="font-size:1.15em">가</span></button>
+      <button class="btn small" id="fsL" aria-pressed="false" title="글자 아주 크게">가<span style="font-size:1.4em">가</span></button>
+      <button class="btn small" id="hc" aria-pressed="false">고대비</button>
+      <button class="btn small" id="tts" aria-pressed="false">🔊 읽어주기</button>
+      <button class="btn small" id="lang" aria-pressed="false">EN</button>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+  <nav class="tabs" role="tablist" aria-label="주요 기능">
+    <button class="btn" role="tab" aria-selected="true" data-tab="plan">① 방문 설계</button>
+    <button class="btn" role="tab" aria-selected="false" data-tab="park">② 주차</button>
+    <button class="btn" role="tab" aria-selected="false" data-tab="walk">③ 느린 산책길</button>
+    <button class="btn" role="tab" aria-selected="false" data-tab="ask">④ 물어보세요</button>
+    <button class="btn" role="tab" aria-selected="false" data-tab="lost">⑤ 유실물</button>
+    <button class="btn" role="tab" aria-selected="false" data-tab="data">⑥ 데이터·운영</button>
+  </nav>
+
+  <!-- ① 방문 설계 -->
+  <section class="panel active" id="tab-plan" role="tabpanel">
+    <div class="hero">
+      <div class="card">
+        <h2>오늘, 올림픽공원은 언제 가면 덜 붐빌까요?</h2>
+        <p class="lead">공연 일정, 주차장 입출차 패턴, 혼잡도 기록을 엮어 시간대별 <b>혼잡 신호등</b>을 보여 드립니다. 휠체어·유아차·어르신과 함께라면 여유 시간대와 쉬운 길을 먼저 권합니다.</p>
+        <div class="row" style="margin-top:12px">
+          <div><label for="date">방문 날짜</label><input type="date" id="date"></div>
+          <div><label for="mode">이동 수단</label><select id="mode"><option value="car">자가용</option><option value="transit">지하철·버스</option><option value="walk">도보·자전거</option></select></div>
+        </div>
+        <label>함께 가는 분 (복수 선택)</label>
+        <div class="chips" id="who">
+          <button class="chip" aria-pressed="false" data-v="wheel">휠체어</button>
+          <button class="chip" aria-pressed="false" data-v="stroller">유아차</button>
+          <button class="chip" aria-pressed="false" data-v="senior">어르신</button>
+          <button class="chip" aria-pressed="false" data-v="kid">어린이</button>
+          <button class="chip" aria-pressed="false" data-v="pet">반려동물</button>
+        </div>
+        <div style="margin-top:14px;display:flex;gap:8px;flex-wrap:wrap"><button class="btn primary" id="go">혼잡 신호등 보기</button><button class="btn" id="addEv">그날 공연 직접 추가</button></div>
+      </div>
+      <div class="card">
+        <h2>오늘의 한 장</h2>
+        <div id="today"></div>
+        <div class="kpis">
+          <div class="kpi"><b id="k1">20</b><span>엮은 기관 공공데이터(종)</span></div>
+          <div class="kpi"><b id="k2">3</b><span>타 기관 연계 데이터(종)</span></div>
+          <div class="kpi"><b id="k3">0</b><span>탑재된 실데이터 행 수</span></div>
+          <div class="kpi"><b>2028</b><span>운영 약속 연도</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" id="result" hidden>
+      <h2 id="resTitle"></h2>
+      <div class="light" id="lights"></div>
+      <h3>왜 이렇게 판단했나요?</h3>
+      <ul class="reason" id="reasons"></ul>
+      <h3>그날 공연·행사</h3>
+      <div id="evList"></div>
+      <h3>함께 가는 분을 위한 제안</h3>
+      <ul class="reason" id="tips"></ul>
+      <div class="evidence" id="evidence"></div>
+    </div>
+  </section>
+
+  <!-- ② 주차 -->
+  <section class="panel" id="tab-park" role="tabpanel">
+    <div class="grid2">
+      <div class="card">
+        <h2>주차장은 지금 어떤가요?</h2>
+        <p class="lead">기관이 개방한 <b>주차장 혼잡도 기록</b>(원활·혼잡·만차)과 <b>실시간 주차현황</b>을 함께 봅니다. 공연이 있는 날은 공연장과 가까운 주차장부터 찹니다.</p>
+        <div id="parkLatest"></div>
+        <div class="src" id="parkSrc"></div>
+      </div>
+      <div class="card">
+        <h2>시간대별 '만차' 기록 비율</h2>
+        <p class="mini">혼잡도 기록이 남은 시각을 1시간 단위로 묶어 만차·혼잡 비율을 색으로 보여 줍니다. 진할수록 만차 기록이 많습니다.</p>
+        <div class="heat" id="heat"></div>
+        <div class="src" id="heatSrc"></div>
+        <h3>월별 주차 대수 (올림픽공원)</h3>
+        <div id="monthly"></div>
+      </div>
+    </div>
+    <div class="card" style="margin-top:16px">
+      <h2>교통약자 주차 안내</h2>
+      <ul class="reason">
+        <li>장애인 주차구역은 각 주차장 출입구와 가장 가까운 열에 있습니다. 현장 표지와 안내 직원의 안내를 따라 주세요. (세부 위치는 기관 확인 후 데이터로 반영)</li>
+        <li>공연일에는 공연 시작 2~3시간 전부터 공연장 인접 주차장이 먼저 만차가 됩니다. 휠체어·유아차 동반 방문은 <b>공연 시작 3시간 전 도착</b> 또는 <b>대중교통(올림픽공원역 5·9호선, 몽촌토성역 8호선, 엘리베이터 운영)</b>을 권합니다.</li>
+        <li>만차일 때는 서울시 공영주차장 실시간 정보(타 기관 데이터)로 인근 대안을 안내합니다. (정식 서비스에서 연계)</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ③ 느린 산책길 -->
+  <section class="panel" id="tab-walk" role="tabpanel">
+    <div class="card">
+      <h2>느린 산책길 3코스</h2>
+      <p class="lead">경사가 완만하고 쉼터가 가까운 길만 골랐습니다. 계절 볼거리는 <b>수목정보·장미광장·생태갤러리</b> 데이터에서, 잔디 개방 여부는 <b>잔디시설정보</b>에서 가져옵니다.</p>
+      <div class="row" style="margin-top:8px">
+        <div><label for="season">계절</label><select id="season"><option value="spring">봄(3~5월)</option><option value="summer">여름(6~8월)</option><option value="autumn">가을(9~11월)</option><option value="winter">겨울(12~2월)</option></select></div>
+        <div><label for="need">우선 조건</label><select id="need"><option value="flat">평지 위주</option><option value="shade">그늘 많은 길</option><option value="indoor">실내 쉼터 가까운 길</option><option value="short">짧은 길</option></select></div>
+      </div>
+      <div id="routes"></div>
+      <h3>잔디 개방 정보 (잔디시설정보 데이터)</h3>
+      <div id="lawn"></div>
+    </div>
+  </section>
+
+  <!-- ④ 물어보세요 -->
+  <section class="panel" id="tab-ask" role="tabpanel">
+    <div class="card">
+      <h2>물어보세요 (근거 붙은 답)</h2>
+      <p class="lead">기관의 <b>자주 묻는 질문</b>, <b>공지사항</b>, <b>올팍소식</b>, <b>운영현황</b> 데이터에서만 답을 찾고, 답마다 <b>어느 데이터의 몇 번 기록</b>인지 근거 카드를 붙입니다. 데이터에 없는 질문은 "모른다"고 말하고 담당 연락처를 안내합니다.</p>
+      <div style="display:flex;gap:8px;margin-top:10px"><input id="q" placeholder="예) 휠체어 대여 되나요? / 주차요금 / 개방시간 / 드론 / 자전거"><button class="btn primary" id="ask">찾기</button></div>
+      <div class="chips" style="margin-top:8px" id="quickQ"></div>
+      <div id="answers"></div>
+    </div>
+  </section>
+
+  <!-- ⑤ 유실물 -->
+  <section class="panel" id="tab-lost" role="tabpanel">
+    <div class="card">
+      <h2>유실물 찾기·알림</h2>
+      <p class="lead">공연 뒤에 분실물이 가장 많이 접수됩니다. 기관의 <b>유실물 정보</b>(접수일·물품명·수량·습득장소)에서 날짜와 키워드로 바로 찾고, 등록되면 알림을 받습니다.</p>
+      <div class="row"><div><label for="lostDate">분실 날짜(이후 접수분 표시)</label><input type="date" id="lostDate"></div><div><label for="lostKw">물품 키워드</label><input id="lostKw" placeholder="예) 지갑, 이어폰, 우산"></div></div>
+      <div style="margin-top:10px;display:flex;gap:8px"><button class="btn primary" id="lostGo">찾기</button><button class="btn" id="lostSub">새 접수 알림 받기</button></div>
+      <div id="lostList"></div>
+      <div class="src">출처: 한국체육산업개발주식회사_올림픽공원 및 미사경정공원 유실물 정보 (오픈API, ID 15038496). 아래 목록은 데이터 구조를 보여 주는 <span class="tag sample">예시</span>이며, 정식 서비스에서는 API를 매시간 수집합니다.</div>
+    </div>
+  </section>
+
+  <!-- ⑥ 데이터·운영 -->
+  <section class="panel" id="tab-data" role="tabpanel">
+    <div class="card">
+      <h2>이 서비스가 엮는 공공데이터</h2>
+      <p class="lead">한국체육산업개발(주) 개방 데이터 <b>20종</b>과 타 기관 데이터 <b>3종</b>. 어떤 화면에서 어떤 데이터를 쓰는지 모두 공개합니다.</p>
+      <div class="scroll"><table id="catalog"><thead><tr><th>#</th><th>데이터명 (공공데이터포털 ID)</th><th>형태·주기</th><th>쓰이는 곳</th><th>확인한 사실</th></tr></thead><tbody></tbody></table></div>
+    </div>
+    <div class="grid2" style="margin-top:16px">
+      <div class="card">
+        <h2>데이터 품질 피드백 루프</h2>
+        <p class="mini">서비스가 데이터를 읽을 때마다 결측·중복·갱신 지연을 자동으로 세고, 매월 디지털혁신팀에 보고서로 보냅니다. 공모전 취지인 "국민의 개방·활용 수요 반영"을 서비스 안에 넣었습니다.</p>
+        <div id="quality"></div>
+        <h3>추가 개방을 요청하는 데이터</h3>
+        <ul class="reason">
+          <li>주차장별 <b>장애인 주차구역 수·위치</b>, 출입구별 경사로·엘리베이터 유무 (교통약자 안내의 핵심)</li>
+          <li>공연정보에 <b>공연 시작·종료 시각</b>과 <b>공연장 좌석 규모</b> 항목 추가 (현재 기간·장소·URL 위주)</li>
+          <li>입출차 데이터의 <b>주차장 구분 코드</b>와 <b>장기주차 플래그</b> (출차 누락 보정용)</li>
+          <li>화장실·수유실·휠체어 대여소 위치 좌표</li>
+        </ul>
+        <a class="btn" href="https://www.ksponco.or.kr/menu.es?mid=a10106030000" target="_blank" rel="noopener">기관 공공데이터 의견제안 페이지로 보내기</a>
+      </div>
+      <div class="card">
+        <h2>2028년까지 운영 계획</h2>
+        <ul class="timeline">
+          <li><b>2026.12</b><span>수상 시 원천 소스 전달(GitHub, MIT), 기관 서버 또는 정적 호스팅에 설치</span></li>
+          <li><b>2027.1~3</b><span>공연정보·주차현황·공지 API를 1시간 주기로 수집하는 자동화(GitHub Actions) 가동, 2025 연계데이터로 혼잡 계수 보정</span></li>
+          <li><b>2027.4~6</b><span>교통약자 이용자 10명 현장 검수(휠체어·유아차 코스 실측), 장애인 주차구역 데이터 반영</span></li>
+          <li><b>2027.7~12</b><span>기상청 단기예보·서울시 공영주차장 연계, 영문 모드 확대</span></li>
+          <li><b>2028</b><span>서울올림픽 40주년 방문객 증가 대비 운영, 월간 데이터 품질 보고 지속</span></li>
+        </ul>
+        <p class="mini">운영비: 정적 호스팅 0원, 자동 수집 0원(GitHub Actions 무료 한도), 도메인 연 2만원 내외. 서버·DB 없이 돌아가도록 설계해 2028년까지 유지에 부담이 없습니다.</p>
+        <h3>실데이터 불러오기 (시연용)</h3>
+        <div class="uploader"><label for="csv" class="btn">공공데이터포털 CSV 선택</label><input type="file" id="csv" multiple accept=".csv"><div class="mini" style="margin-top:6px">혼잡도·FAQ·월별주차·잔디·영문공연 CSV를 고르면 화면이 실데이터로 바뀝니다 (브라우저 안에서만 처리, 업로드 없음).</div></div>
+      </div>
+    </div>
+  </section>
+
+  <p class="foot">올팍 안심길 | 제안자 김성태 (성균관대학교 기술경영전문대학원) | 데이터 출처: 공공데이터포털(www.data.go.kr) 한국체육산업개발주식회사 개방 데이터, 공공누리 출처표시 | 소스: <a href="https://github.com/Sungtae10/Sungtae10.github.io" target="_blank" rel="noopener">GitHub</a></p>
+</div>
+
+<div id="live" class="sr-only" aria-live="polite"></div>
+<script src="data.js"></script>
+<script>
+/* ============================ 기준 지식 (코드에 고정) ============================ */
+const VENUES = { // 올림픽공원 공연장 안내 자료 기준 좌석 규모
+  'KSPO DOME': 15000, 'SK핸드볼경기장': 5000, '올림픽홀': 3000, '우리금융아트홀': 1184, 'K-아트홀': 493, '뮤즈라이브': 237, '88잔디마당': 8000, '수변무대': 1500
+};
+// 시연용 공연 일정: 언론 보도로 공개된 2026.12~2027.2 KSPO DOME 일정. 시작시각은 가정(18:00). 정식 서비스는 공연정보 API(ID 3037877)에서 자동 수집.
+const EVENTS = [
+  {d:['2026-12-04','2026-12-05','2026-12-06'], t:'이승철 데뷔 40주년 콘서트', v:'KSPO DOME', s:'18:00'},
+  {d:['2026-12-18','2026-12-19','2026-12-20'], t:'DAY6 연말 콘서트', v:'KSPO DOME', s:'18:00'},
+  {d:['2026-12-31','2027-01-01','2027-01-02','2027-01-03'], t:'성시경 연말 콘서트', v:'KSPO DOME', s:'18:00'},
+  {d:['2027-01-22','2027-01-23','2027-01-24'], t:'에픽하이 단독 콘서트', v:'KSPO DOME', s:'18:00'},
+  {d:['2027-02-20','2027-02-21'], t:'씨엔블루 콘서트', v:'KSPO DOME', s:'18:00'},
+];
+const USER_EVENTS = [];
+const ROUTES = [
+  {id:'A', name:'평화의 문 · 몽촌해자 물길 코스', km:'약 1.6km', time:'천천히 40~50분', flat:5, shade:3, indoor:2, short:4,
+   steps:['몽촌토성역 1번 출구','평화의 문','평화의 광장','몽촌해자(물길) 둘레','장미광장','평화의 문'],
+   why:'출발부터 끝까지 포장된 평지. 평화의 광장 주변에 벤치와 화장실이 가깝고, 역에서 바로 이어집니다.',
+   season:{spring:'몽촌뜰 봄꽃(생태갤러리 "봄 몽촌뜰"), 장미광장 개화 시작(5월)',summer:'장미광장(5~6월 절정), 물길 주변 그늘',autumn:'가을 몽촌뜰 단풍(생태갤러리 "가을몽촌뜰")',winter:'평화의 광장 겨울 행사, 바람이 센 날은 짧게'}},
+  {id:'B', name:'조각의 숲 · 미술관 코스', km:'약 1.8km', time:'천천히 50~60분', flat:4, shade:5, indoor:5, short:3,
+   steps:['북2문','소마미술관 2관','조각공원(조각의 숲)','몽촌폭포·물레방아','한성백제박물관','북2문'],
+   why:'나무 그늘이 가장 많고, 소마미술관과 한성백제박물관(실내 화장실·엘리베이터·카페)이 쉼터가 됩니다. 비·폭염 대비에 좋습니다.',
+   season:{spring:'자작나무 군락 새잎(생태갤러리 "조각의 숲 자작나무 군락지")',summer:'그늘길 1순위, 미술관 실내 휴식',autumn:'자작나무·단풍 길',winter:'실내 전시 위주로 짧게'}},
+  {id:'C', name:'88잔디마당 · 들꽃마루 코스', km:'약 2.0km', time:'천천히 55~65분', flat:4, shade:2, indoor:2, short:2,
+   steps:['올림픽공원역 3·4번 출구','엄지손가락 조각','88잔디마당','들꽃마루','나홀로나무','올림픽공원역'],
+   why:'탁 트인 잔디와 들꽃 언덕. 잔디 개방 기간(6~10월)에는 피크닉이 가능하고, 개방 외 기간은 둘레길만 이용합니다.',
+   season:{spring:'들꽃마루 봄 들꽃(4~5월)',summer:'잔디 개방기간, 이른 아침 추천',autumn:'들꽃마루 가을 꽃 절정(9~10월), 가장 붐비는 계절',winter:'잔디 출입금지 기간, 둘레길만'}},
+];
+const CATALOG = [
+  ['올림픽공원 공연정보 (3037877)','오픈API·실시간','① 방문 설계','2025.6 기준 2,592건, 행사명·기간·장소·URL'],
+  ['영문 공연정보 (15149169)','파일·연간','① 영문 모드','286행, 공연일 2018.8~2026.10'],
+  ['올림픽공원 대관정보 (15015212)','오픈API·실시간','① 행사·폐쇄 안내','2026.11.23 갱신'],
+  ['올림픽공원 운영현황 (3074924)','오픈API','④ 운영시간 답변','도보 05~22시, 차량 06~22시'],
+  ['실시간 주차현황 (15168686)','오픈API·실시간','② 주차','동2문·남2문·북2문, 2026.9.30 신규 개방'],
+  ['주차장 혼잡도 정보 (15164156)','파일·월간','② 주차 패턴','699행, 2025.2~2026.8, 원활·혼잡·만차'],
+  ['올림픽공원 입출차 정보 (15138735)','파일','① 시간대 기본 패턴','2024.7 한 달 215,528행'],
+  ['입출차정보 전체구역 (15159093)','오픈API','① 모델 보정','2025년 약 240만 건'],
+  ['차량입출차·공연·날씨 연계 데이터 (15164822)','오픈API','① 혼잡 계수 학습','2025년 7,803건, 기상청 연계'],
+  ['월별주차현황 (15131671)','파일·연간','② 월별 계절성','2023.1~2025.12, 72행'],
+  ['올림픽공원 수목정보 (15024888)','오픈API','③ 계절 볼거리','182건, 수목·장미'],
+  ['올림픽공원 장미광장 (15056986)','오픈API','③ 5~6월 코스','장미 품종·사진'],
+  ['올림픽공원 생태공원 갤러리 (15056581)','오픈API','③ 계절 볼거리','식물 사진'],
+  ['비정형데이터_생태갤러리 (15160326)','파일','③ 계절 볼거리','사진 233장(설명은 244건)'],
+  ['잔디시설정보 (15143220)','파일·연간','③ 잔디 개방 여부','8행, 7개 장소 개방·출입금지 기간'],
+  ['자주 묻는 질문정보 (15089962)','파일·연간','④ 근거 Q&A','49행, 3개 카테고리'],
+  ['공지사항 (15100882) · 올팍소식 (15100884)','오픈API','④ 최신 공지 답변','올팍소식 1,716건(2025.6)'],
+  ['유실물 정보 (15038496)','오픈API','⑤ 유실물','384건(2025.6), 접수일·물품·수량·장소'],
+  ['올림픽공원 교육강좌정보 (15029122)','오픈API','① 그날 프로그램','평생교육 강좌'],
+  ['올림픽공원 핫뉴스 정보 (15090715)','파일·반기','① 행사 배너','126행, 시작일 2022.6~2026.6'],
+  ['기상청 단기예보 (타 기관)','오픈API','① 날씨 조언','폭염·강우 시 코스 전환'],
+  ['서울시 공영주차장 실시간 (타 기관)','오픈API','② 만차 대안','인근 공영주차장'],
+  ['한국관광공사 무장애 여행정보 (타 기관)','오픈API','③ 접근성 항목','경사로·화장실 항목 표준'],
+];
+const QUALITY = [
+  ['입출차 정보 2024.7','연속 중복 21,895행 (행 구분 번호 없음) · 장기주차 출차 누락','중복 제거 후 집계, 출차 누락은 "장기주차"로 분류'],
+  ['주차장 혼잡도 정보','월간 주기이나 2026.2 이후 기록이 월 0~7건','최근 60일 기록이 없으면 화면에 "기록 없음" 표시, 월간 보고서에 지연 알림'],
+  ['공연정보','시작·종료 시각 항목 없음','저녁 18시 가정값 사용, 대관정보와 교차 확인'],
+  ['핫뉴스 정보','포털 설명문이 다른 데이터(정보목록)와 동일','설명 수정 제안 자동 생성'],
+  ['생태갤러리','설명 244건 vs 압축파일 233장','건수 불일치 기록'],
+];
+const LOST_SAMPLE = [
+  {date:'2026-11-29', item:'검정 장지갑', n:1, where:'KSPO DOME 2층 복도'},
+  {date:'2026-11-29', item:'무선 이어폰(케이스)', n:2, where:'남2문 주차장'},
+  {date:'2026-11-28', item:'우산', n:3, where:'평화의 광장'},
+  {date:'2026-11-27', item:'어린이 점퍼', n:1, where:'88잔디마당'},
+  {date:'2026-11-26', item:'안경', n:1, where:'올림픽홀 로비'},
+];
+const FAQ_FALLBACK = [ // 실데이터 CSV가 없을 때만 쓰는 예시 (운영현황 공개 정보 기준)
+  {no:'예시', id:'-', cat:'올림픽공원', q:'공원 개방 시간은 어떻게 되나요?', a:'도보·자전거 출입 05:00~22:00(광장지역 24:00), 차량 출입 06:00~22:00입니다. 심야 행사 시 출입문 개방이 조정될 수 있습니다.', date:'운영현황 기준', sample:true},
+  {no:'예시', id:'-', cat:'올림픽공원', q:'드론을 날릴 수 있나요?', a:'공원 내 드론 비행은 금지입니다. 촬영 등 특별한 사유는 기관에 사전 문의가 필요합니다.', date:'운영현황 기준', sample:true},
+  {no:'예시', id:'-', cat:'올림픽공원', q:'반려동물과 함께 갈 수 있나요?', a:'가능합니다. 리드줄과 배변봉투를 반드시 지참해 주세요.', date:'운영현황 기준', sample:true},
+];
+
+/* ============================ 상태 ============================ */
+const D = window.OLPARK_DATA || {};
+let lang = 'ko', ttsOn = false;
+const $ = s => document.querySelector(s);
+const $$ = s => Array.from(document.querySelectorAll(s));
+const fmt = n => (n||0).toLocaleString('ko-KR');
+function say(t){ $('#live').textContent = t; if(ttsOn && 'speechSynthesis' in window){ speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(t); u.lang = 'ko-KR'; u.rate = 0.95; speechSynthesis.speak(u);} }
+
+/* ============================ 접근성 ============================ */
+$('#fsM').onclick = () => setFs(18, '#fsM'); $('#fsL').onclick = () => setFs(21, '#fsL');
+function setFs(px, id){ const b=$(id); const on=b.getAttribute('aria-pressed')!=='true'; $$('#fsM,#fsL').forEach(x=>x.setAttribute('aria-pressed','false')); b.setAttribute('aria-pressed', on); document.documentElement.style.setProperty('--fs', on?px+'px':'16px'); }
+$('#hc').onclick = e => { const on = e.currentTarget.getAttribute('aria-pressed')!=='true'; e.currentTarget.setAttribute('aria-pressed', on); document.body.classList.toggle('hc', on); };
+$('#tts').onclick = e => { ttsOn = e.currentTarget.getAttribute('aria-pressed')!=='true'; e.currentTarget.setAttribute('aria-pressed', ttsOn); if(ttsOn) say('읽어주기를 켰습니다. 결과가 나오면 소리로 읽어 드립니다.'); };
+$('#lang').onclick = e => { lang = lang==='ko'?'en':'ko'; e.currentTarget.setAttribute('aria-pressed', lang==='en'); renderEventsEn(); };
+
+/* ============================ 탭 ============================ */
+$$('nav.tabs button').forEach(b => b.onclick = () => { $$('nav.tabs button').forEach(x=>x.setAttribute('aria-selected','false')); b.setAttribute('aria-selected','true'); $$('.panel').forEach(p=>p.classList.remove('active')); $('#tab-'+b.dataset.tab).classList.add('active'); window.scrollTo({top:0,behavior:'smooth'}); });
+$$('#who .chip').forEach(c => c.onclick = () => c.setAttribute('aria-pressed', c.getAttribute('aria-pressed')!=='true'));
+
+/* ============================ ① 방문 설계 ============================ */
+const todayStr = new Date().toISOString().slice(0,10);
+$('#date').value = todayStr; $('#lostDate').value = todayStr;
+function eventsOn(d){ const out=[]; EVENTS.forEach(e=>{ if(e.d.includes(d)) out.push({t:e.t,v:e.v,s:e.s,src:'언론 보도(예시)'}); }); USER_EVENTS.forEach(e=>{ if(e.d===d) out.push({...e,src:'직접 입력'}); }); return out; }
+function baseScores(d){
+  const wd = new Date(d+'T00:00:00').getDay(); const weekend = (wd===0||wd===6);
+  // 실데이터(입출차 2024.7)가 있으면 시간대별 입차 비중으로 기준선을 만든다.
+  if(D.inout && !D.inout.sample){ const arr = weekend? D.inout.hour_weekend : D.inout.hour_weekday; const tot = arr.reduce((a,b)=>a+b,0)||1; const slot = h0=>{let s=0; for(let h=h0[0];h<h0[1];h++) s+=arr[h]; return s/tot;}; const sl=[slot([6,12]),slot([12,17]),slot([17,22])]; const mx=Math.max(...sl)||1; return {weekend, base: sl.map(x=>Math.round(20+50*x/mx)), basis:`입출차 정보 2024.7 ${fmt(D.inout.n)}건의 ${weekend?'주말':'평일'} 시간대 입차 비중`}; }
+  return {weekend, base: weekend?[35,55,40]:[20,30,30], basis:'가정값(평일 낮 보통, 주말 낮 높음). 실데이터를 불러오면 입출차 기록으로 대체됩니다'};
+}
+function score(d){
+  const {weekend, base, basis} = baseScores(d); const evs = eventsOn(d); const s=[...base]; const reasons=[];
+  reasons.push(`${weekend?'주말':'평일'} 기본 패턴: ${basis}.`);
+  evs.forEach(e=>{ const cap = VENUES[e.v]||2000; const add = Math.round(45*cap/15000); const h = parseInt((e.s||'18:00').slice(0,2)); const main = h>=17?2:(h>=12?1:0); s[main]+=add; if(main>0) s[main-1]+=Math.round(add*0.35); reasons.push(`${e.t} (${e.v}, 좌석 약 ${fmt(cap)}석, ${e.s} 시작 ${e.s==='18:00'?'가정':''}) → ${['오전','낮','저녁'][main]} +${add}점, 앞 시간대 +${Math.round(add*0.35)}점(입장 대기·주차 선점).`); });
+  if(!evs.length) reasons.push('공연·대형 행사 정보 없음: 기본 패턴만 반영했습니다.');
+  const month = parseInt(d.slice(5,7)); if(D.monthly && !D.monthly.sample){ const yrs = D.monthly.items.filter(x=>x.place==='올림픽공원'); const byM={}; yrs.forEach(x=>{byM[x.m]=(byM[x.m]||0)+x.n}); const avg = Object.values(byM).reduce((a,b)=>a+b,0)/Object.keys(byM).length; const r = (byM[month]||avg)/avg; for(let i=0;i<3;i++) s[i]=Math.round(s[i]*(0.8+0.4*Math.min(1.5,Math.max(0.5,r)))); reasons.push(`${month}월 계절 보정 ×${(0.8+0.4*Math.min(1.5,Math.max(0.5,r))).toFixed(2)} (월별주차현황 2023~2025 올림픽공원 평균 대비).`); }
+  return {s: s.map(x=>Math.min(100,x)), evs, reasons, weekend};
+}
+function grade(x){ return x<35?['g','여유']:(x<65?['y','보통']:['r','혼잡']); }
+$('#go').onclick = () => {
+  const d = $('#date').value; if(!d) return; const r = score(d); const who = $$('#who .chip[aria-pressed="true"]').map(c=>c.dataset.v); const mode = $('#mode').value;
+  $('#result').hidden = false; $('#resTitle').textContent = `${d} (${['일','월','화','수','목','금','토'][new Date(d+'T00:00:00').getDay()]}) 혼잡 신호등`;
+  const names=['오전 06~12시','낮 12~17시','저녁 17~22시']; const best = r.s.indexOf(Math.min(...r.s));
+  $('#lights').innerHTML = r.s.map((x,i)=>{const [c,l]=grade(x); return `<div class="slot ${c}"><div>${names[i]}${i===best?'<span class="tag ok">추천</span>':''}</div><div class="lv">${l}</div><div class="bar" style="color:currentColor"><i style="width:${x}%"></i></div><small>혼잡 점수 ${x}/100</small></div>`}).join('');
+  $('#reasons').innerHTML = r.reasons.map(x=>`<li>${x}</li>`).join('');
+  $('#evList').innerHTML = r.evs.length? r.evs.map(e=>`<div class="ev"><b>${e.s}</b><span>${e.t} · ${e.v}</span><span class="tag ${e.src==='직접 입력'?'':'sample'}">${e.src}</span></div>`).join('') : '<p class="mini">등록된 공연·행사가 없습니다. 정식 서비스에서는 공연정보·대관정보 API를 매시간 수집해 자동으로 채웁니다.</p>';
+  const tips=[]; const hot = r.s[2]>=65 || r.s[1]>=65;
+  if(who.includes('wheel')||who.includes('stroller')){ tips.push(`${names[best]}에 도착해 <b>${hot?'공연장에서 먼 출입구':'가까운 출입구'}</b>로 들어오세요. 턱 없는 길은 ③ 느린 산책길의 A·B 코스를 권합니다.`); if(mode==='car') tips.push('장애인 주차구역은 주차장 입구 쪽 첫 열입니다. 공연일에는 공연 3시간 전 도착을 권합니다.'); }
+  if(who.includes('senior')) tips.push('벤치·화장실이 가까운 A 코스(평화의 광장 주변)를 권합니다. 폭염·한파 예보가 있으면 B 코스(실내 쉼터)로 바꾸세요.');
+  if(who.includes('kid')) tips.push('잔디 개방 기간(6~10월)이면 88잔디마당·피크닉장, 그 외 기간은 평화의 광장 쪽을 권합니다. 분실물은 ⑤ 유실물에서 바로 확인됩니다.');
+  if(who.includes('pet')) tips.push('리드줄·배변봉투 필수입니다. 공연 입장 대기열이 생기는 시간대와 장소는 피하세요.');
+  if(mode==='car' && hot) tips.push('<b>대중교통을 권합니다.</b> 자가용이라면 공연 시작 3시간 전 도착하거나, 만차 시 ② 주차에서 대안 주차장을 확인하세요.');
+  if(mode==='transit') tips.push('올림픽공원역(5·9호선)과 몽촌토성역(8호선) 모두 엘리베이터가 있습니다. 공연 종료 직후 30분은 역이 가장 붐빕니다.');
+  if(!tips.length) tips.push(`${names[best]}이 가장 여유롭습니다. 공연이 있는 날은 공연 시작 2~3시간 전부터 주차장이 먼저 찹니다.`);
+  $('#tips').innerHTML = tips.map(x=>`<li>${x}</li>`).join('');
+  $('#evidence').innerHTML = `<b>근거 데이터</b> 공연정보(3037877)·대관정보(15015212) → 그날 행사 | 입출차 정보(15138735)·입출차 전체구역(15159093) → 시간대 기준선 | 월별주차현황(15131671) → 계절 보정 | 연계데이터 2025(15164822) → 계수 학습(예정) | 공연장 좌석 규모 → 올림픽공원 공연장 안내. 점수는 0~100 상대 지표이며, 2025년 연계데이터로 보정하기 전까지는 '가정값' 표시를 유지합니다.`;
+  say(`${d} 혼잡 신호등. 오전 ${grade(r.s[0])[1]}, 낮 ${grade(r.s[1])[1]}, 저녁 ${grade(r.s[2])[1]}. ${names[best]} 방문을 추천합니다.`);
+  $('#result').scrollIntoView({behavior:'smooth'});
+};
+$('#addEv').onclick = () => { const t = prompt('공연·행사 이름'); if(!t) return; const v = prompt('공연장 (KSPO DOME / SK핸드볼경기장 / 올림픽홀 / 우리금융아트홀 / 88잔디마당 / 수변무대)','KSPO DOME'); const s = prompt('시작 시각 (예 19:00)','19:00'); USER_EVENTS.push({d:$('#date').value,t,v:v||'KSPO DOME',s:s||'19:00'}); $('#go').click(); };
+function renderToday(){ const evs = eventsOn(todayStr); const r = score(todayStr); const best=r.s.indexOf(Math.min(...r.s)); $('#today').innerHTML = `<p style="margin:4px 0"><b>${todayStr}</b> ${evs.length? `오늘 공연 ${evs.length}건: ${evs.map(e=>e.t).join(', ')}` : '오늘 등록된 대형 공연 없음'}</p><p style="margin:4px 0">추천 시간대: <b>${['오전','낮','저녁'][best]}</b> (${grade(r.s[best])[1]})</p><p class="mini">공원 개방: 도보·자전거 05~22시(광장 24시), 차량 06~22시 (운영현황 데이터)</p>`; }
+
+/* ============================ ② 주차 ============================ */
+function renderPark(){
+  const c = D.congestion||{sample:true};
+  if(c.sample){ $('#parkLatest').innerHTML = `<div class="notice">아직 실데이터 CSV가 탑재되지 않았습니다. ⑥ 데이터·운영에서 "주차장 혼잡도 정보" CSV를 불러오면 구역별 최근 상태와 시간대 패턴이 채워집니다. 구조: 일련번호·주차장아이디·주차구역(P1~P13)·혼잡도(원활/혼잡/만차)·등록일·등록시간.</div>`; $('#heat').innerHTML=''; $('#parkSrc').textContent='출처: 주차장 혼잡도 정보(15164156), 실시간 주차현황(15168686)'; }
+  else {
+    const lv = {'원활':'ok','혼잡':'warn','만차':''};
+    $('#parkLatest').innerHTML = `<div class="ok-box">실데이터 ${fmt(c.n)}건 (${c.period[0]} ~ ${c.period[1]}) 기준, 구역별 마지막 기록</div><div class="scroll"><table><thead><tr><th>주차구역</th><th>마지막 상태</th><th>기록 시각</th><th>누적 만차/혼잡/원활</th></tr></thead><tbody>${c.latest.map(z=>{const bz=c.by_zone[z.zone]||{}; return `<tr><td><b>${z.zone}</b></td><td><span class="tag ${lv[z.level]||''}">${z.level}</span></td><td>${z.date} ${z.time}</td><td>${bz['만차']||0} / ${bz['혼잡']||0} / ${bz['원활']||0}</td></tr>`}).join('')}</tbody></table></div><p class="mini">기록은 담당자가 상황 변화 시 남긴 것이라 '실시간'은 아닙니다. 정식 서비스는 실시간 주차현황 API(15168686)를 5분 간격으로 읽어 이 표를 갱신합니다.</p>`;
+    $('#parkSrc').textContent = `출처: 한국체육산업개발주식회사_주차장 혼잡도 정보(15164156, ${c.file})`;
+    const mx = Math.max(1,...c.hours.map(h=>h.n));
+    $('#heat').innerHTML = c.hours.map(h=>{const full = h.n? (h['만차']+0.5*h['혼잡'])/h.n : 0; const a = h.n? 0.15+0.85*full : 0.04; return `<div title="${h.h}시: 기록 ${h.n}건, 만차 ${h['만차']} 혼잡 ${h['혼잡']} 원활 ${h['원활']}" style="background:rgba(178,58,58,${a.toFixed(2)})">${h.h}</div>`}).join('');
+    $('#heatSrc').textContent = `시간대별 기록 수 최대 ${mx}건. 숫자는 시(時).`;
+  }
+  const m = D.monthly||{sample:true};
+  if(m.sample){ $('#monthly').innerHTML = `<p class="mini">월별주차현황(15131671) CSV를 불러오면 2023~2025년 월별 주차 대수 막대가 표시됩니다. (2023년 올림픽공원+미사경정공원 합계 1,784,156건)</p>`; }
+  else { const rows = m.items.filter(x=>x.place==='올림픽공원').sort((a,b)=>a.y-b.y||a.m-b.m); const mx=Math.max(...rows.map(x=>x.n)); $('#monthly').innerHTML = `<div class="scroll"><table><thead><tr><th>연월</th><th>주차대수</th><th></th></tr></thead><tbody>${rows.map(x=>`<tr><td>${x.y}.${String(x.m).padStart(2,'0')}</td><td>${fmt(x.n)}</td><td style="width:45%"><div class="bar" style="color:var(--green)"><i style="width:${Math.round(100*x.n/mx)}%"></i></div></td></tr>`).join('')}</tbody></table></div><p class="mini">출처: 월별주차현황(15131671, ${m.file}) 올림픽공원 ${rows.length}개월</p>`; }
+}
+
+/* ============================ ③ 느린 산책길 ============================ */
+function renderRoutes(){ const season=$('#season').value, need=$('#need').value; const sorted=[...ROUTES].sort((a,b)=>b[need]-a[need]);
+  $('#routes').innerHTML = sorted.map((r,i)=>`<div class="route"><h4>${i===0?'<span class="tag ok" style="margin:0 6px 0 0">추천</span>':''}${r.id}. ${r.name} <span class="mini">${r.km} · ${r.time}</span></h4><div class="steps">${r.steps.map((s,j)=>`<span>${s}</span>${j<r.steps.length-1?'<i>→</i>':''}`).join('')}</div><p style="margin:6px 0">${r.why}</p><p style="margin:6px 0"><b>이 계절 볼거리</b> ${r.season[season]}</p><div class="pill-list"><span>평지 ${'●'.repeat(r.flat)}${'○'.repeat(5-r.flat)}</span><span>그늘 ${'●'.repeat(r.shade)}${'○'.repeat(5-r.shade)}</span><span>실내 쉼터 ${'●'.repeat(r.indoor)}${'○'.repeat(5-r.indoor)}</span></div></div>`).join('') + `<p class="src">거리·시간은 지도 기준 추정치이며 2027년 상반기 교통약자 이용자와 함께 실측해 확정합니다. 계절 볼거리 출처: 수목정보(15024888), 장미광장(15056986), 생태공원 갤러리(15056581), 비정형데이터_생태갤러리(15160326).</p>`;
+  const l = D.lawn||{sample:true};
+  if(l.sample) $('#lawn').innerHTML = `<p class="mini">잔디시설정보(15143220) CSV를 불러오면 나홀로나무·피크닉장·가족놀이동산·88잔디마당·지구촌공원·전시마당·소마미술관의 개방기간이 표로 표시됩니다. (포털 설명 기준: 연중 상시개방 / 06-01~10-31 개방 / 11-01~익년 05-31 출입금지)</p>`;
+  else $('#lawn').innerHTML = `<div class="scroll"><table><thead><tr><th>장소</th><th>구분</th><th>기간</th></tr></thead><tbody>${l.items.map(x=>`<tr><td><b>${x.place}</b></td><td>${x.kind}</td><td>${x.detail}</td></tr>`).join('')}</tbody></table></div><p class="mini">출처: 잔디시설정보(15143220, ${l.file}) ${l.n}행</p>`;
+}
+$('#season').onchange = renderRoutes; $('#need').onchange = renderRoutes;
+(function(){ const m=new Date().getMonth()+1; $('#season').value = m<=2||m===12?'winter':(m<=5?'spring':(m<=8?'summer':'autumn')); })();
+
+/* ============================ ④ 물어보세요 ============================ */
+function grams(s){ s=(s||'').toLowerCase().replace(/[^가-힣a-z0-9]/g,''); const g=new Set(); for(let i=0;i<s.length-1;i++) g.add(s.slice(i,i+2)); if(s.length===1) g.add(s); return g; }
+function sim(q, t){ const a=grams(q), b=grams(t); let n=0; a.forEach(x=>{ if(b.has(x)) n++; }); return n/Math.max(1,Math.min(a.size,b.size)); }
+const SYN = {'휠체어':'휠체어 대여 교통약자 장애인','주차':'주차 주차장 주차요금 차량','요금':'요금 입장료 무료 유료','화장실':'화장실 위치','자전거':'자전거 대여 자전거도로','개방':'개방 시간 이용시간 운영시간','드론':'드론 비행','분실':'분실 유실물 잃어버린','반려':'반려동물 애완견 강아지'};
+function faqItems(){ return (D.faq && !D.faq.sample)? D.faq.items : FAQ_FALLBACK; }
+function ask(q){ if(!q.trim()) return; let qq=q; Object.keys(SYN).forEach(k=>{ if(q.includes(k)) qq += ' '+SYN[k]; }); const items = faqItems().map(it=>({it, s: 0.65*sim(qq, it.q)+0.35*sim(qq, it.a)})).sort((a,b)=>b.s-a.s).filter(x=>x.s>0.08).slice(0,3);
+  const real = D.faq && !D.faq.sample;
+  if(!items.length){ $('#answers').innerHTML = `<div class="faq-item"><div class="q">이 질문은 기관 데이터에서 찾지 못했습니다.</div><div class="a">지어내지 않습니다. 한국체육산업개발(주) 디지털혁신팀 02-2180-3504 또는 올림픽공원 안내로 문의해 주세요. 이 질문은 "자주 묻는 질문에 없는 질문" 로그에 기록되어 월간 보고서로 기관에 전달됩니다.</div></div>`; say('기관 데이터에서 답을 찾지 못했습니다.'); return; }
+  $('#answers').innerHTML = items.map(({it,s},i)=>`<div class="faq-item"><div class="q">${i===0?'<span class="tag ok" style="margin:0 6px 0 0">가장 가까운 답</span>':''}${it.q}${it.sample?'<span class="tag sample">예시</span>':''}</div><div class="a">${it.a}</div><div class="evidence"><b>근거</b> ${real? `자주 묻는 질문정보(15089962) 순번 ${it.no} · 일련번호 ${it.id} · 카테고리 ${it.cat} · 등록일 ${it.date}` : `실데이터 CSV 미탑재 상태의 예시 답변 (${it.date}). CSV를 불러오면 49건의 실제 FAQ로 바뀝니다.`} · 일치도 ${(s*100).toFixed(0)}%</div></div>`).join('');
+  say(items[0].it.q + '. ' + items[0].it.a);
+}
+$('#ask').onclick = () => ask($('#q').value); $('#q').onkeydown = e => { if(e.key==='Enter') ask($('#q').value); };
+['개방 시간','휠체어 대여','주차 요금','화장실 위치','드론 비행','자전거','반려동물','분실물'].forEach(t=>{ const b=document.createElement('button'); b.className='chip'; b.textContent=t; b.onclick=()=>{$('#q').value=t; ask(t);}; $('#quickQ').appendChild(b); });
+
+/* ============================ ⑤ 유실물 ============================ */
+function renderLost(){ const d=$('#lostDate').value, kw=($('#lostKw').value||'').trim(); const rows = LOST_SAMPLE.filter(x=>(!d||x.date>=d)&&(!kw||x.item.includes(kw)||x.where.includes(kw)));
+  $('#lostList').innerHTML = rows.length? `<div class="scroll"><table><thead><tr><th>접수일</th><th>물품명</th><th>수량</th><th>습득장소</th></tr></thead><tbody>${rows.map(x=>`<tr><td>${x.date}</td><td><b>${x.item}</b> <span class="tag sample">예시</span></td><td>${x.n}</td><td>${x.where}</td></tr>`).join('')}</tbody></table></div>` : `<p class="mini">조건에 맞는 접수가 없습니다. 알림을 신청하면 새 접수가 등록될 때 알려 드립니다.</p>`; }
+$('#lostGo').onclick = renderLost; $('#lostSub').onclick = () => { alert('정식 서비스에서는 이메일 또는 카카오 알림톡으로 "키워드 + 날짜 이후 접수" 조건의 새 유실물을 알려 드립니다. (프로토타입에서는 화면 안내만 제공)'); };
+
+/* ============================ ⑥ 데이터·운영 ============================ */
+function renderData(){ $('#catalog tbody').innerHTML = CATALOG.map((r,i)=>`<tr><td>${i+1}</td><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td></tr>`).join('');
+  $('#quality').innerHTML = `<div class="scroll"><table><thead><tr><th>데이터</th><th>발견한 문제</th><th>서비스의 처리</th></tr></thead><tbody>${QUALITY.map(r=>`<tr><td><b>${r[0]}</b></td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join('')}</tbody></table></div>`;
+  let n=0; ['congestion','faq','monthly','lawn','events_en','inout'].forEach(k=>{ if(D[k]&&!D[k].sample) n+=D[k].n||0; }); $('#k3').textContent = fmt(n); }
+
+/* ============================ 영문 모드(영문 공연정보) ============================ */
+function renderEventsEn(){ const e=D.events_en; if(lang==='en'){ if(e && !e.sample){ $('#evList').insertAdjacentHTML('afterbegin', `<div class="ok-box">English performance list (dataset 15149169, ${e.n} rows). Latest: ${e.items.slice(0,5).map(x=>`<a href="${x.url}" target="_blank" rel="noopener">${x.title}</a> (${x.date})`).join(' · ')}</div>`); } else { $('#today').insertAdjacentHTML('beforeend', `<p class="mini">EN mode: loads "English Performance Information" (15149169) when the CSV is present. Visit-planning, parking and route screens are translated in the full service.</p>`); } } }
+
+/* ============================ CSV 불러오기(브라우저 내 처리) ============================ */
+$('#csv').onchange = async e => { for(const f of e.target.files){ const buf = await f.arrayBuffer(); let txt; try{ txt = new TextDecoder('euc-kr').decode(buf); if(/�/.test(txt.slice(0,2000))) throw 0; }catch(_){ txt = new TextDecoder('utf-8').decode(buf); } const rows = parseCSV(txt); const h = rows[0].map(x=>x.trim().replace(/^﻿/,'')); const idx = Object.fromEntries(h.map((x,i)=>[x,i])); const body = rows.slice(1).filter(r=>r.some(x=>x&&x.trim()));
+  if('혼잡도' in idx){ const recs = body.map(r=>({zone:r[idx['주차구역']], lot:r[idx['주차장아이디']], level:r[idx['혼잡도']], date:(r[idx['등록일']]||'').slice(0,10), time:(r[idx['등록시간']]||'').slice(0,5)})); const hours=[]; for(let hh=0;hh<24;hh++) hours.push({h:hh,n:0,'만차':0,'혼잡':0,'원활':0}); recs.forEach(x=>{const hh=parseInt(x.time); if(!isNaN(hh)&&hours[hh]){hours[hh].n++; hours[hh][x.level]=(hours[hh][x.level]||0)+1;}}); const latest={}; recs.slice().sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time)).forEach(x=>latest[x.zone]=x); const by_zone={}; recs.forEach(x=>{by_zone[x.zone]=by_zone[x.zone]||{}; by_zone[x.zone][x.level]=(by_zone[x.zone][x.level]||0)+1;}); const ds=recs.map(x=>x.date).filter(Boolean).sort(); D.congestion={sample:false,n:recs.length,file:f.name,period:[ds[0],ds[ds.length-1]],hours,latest:Object.values(latest).sort((a,b)=>a.zone.localeCompare(b.zone)),by_zone,rows:recs}; }
+  else if('내용' in idx && '제목' in idx){ D.faq={sample:false,n:body.length,file:f.name,items:body.map(r=>({no:r[idx['순번']],id:r[idx['일련번호']],cat:r[idx['카테고리']],q:r[idx['제목']],a:(r[idx['내용']]||'').replace(/\s+/g,' ').trim(),date:(r[idx['등록일']]||'').slice(0,10)}))}; }
+  else if('주차대수' in idx){ D.monthly={sample:false,n:body.length,file:f.name,items:body.map(r=>({y:parseInt(r[idx['연도']]),m:parseInt((r[idx['월']]||'').replace(/\D/g,'')),place:r[idx['주차장소']],n:parseInt((r[idx['주차대수']]||'').replace(/\D/g,''))}))}; }
+  else if('개방내용' in idx){ D.lawn={sample:false,n:body.length,file:f.name,items:body.map(r=>({place:r[idx['장소']],kind:r[idx['개방시간']],detail:r[idx['개방내용']],url:r[idx['링크']]}))}; }
+  else if('공연제목' in idx){ D.events_en={sample:false,n:body.length,file:f.name,items:body.map(r=>({title:r[idx['공연제목']],url:r[idx['상세주소']],img:r[idx['공연이미지']],date:(r[idx['공연일자']]||'').slice(0,10)})).sort((a,b)=>b.date.localeCompare(a.date))}; }
+  else { alert(f.name+': 알 수 있는 열 구성이 아닙니다 (혼잡도/FAQ/월별주차/잔디/영문공연 CSV만 지원).'); }
+ } renderAll(); alert('실데이터를 반영했습니다. 각 탭에서 확인하세요.'); };
+function parseCSV(t){ const rows=[]; let row=[], cur='', q=false; for(let i=0;i<t.length;i++){ const c=t[i]; if(q){ if(c==='"'){ if(t[i+1]==='"'){cur+='"'; i++;} else q=false; } else cur+=c; } else { if(c==='"') q=true; else if(c===','){row.push(cur);cur='';} else if(c==='\n'){row.push(cur);rows.push(row);row=[];cur='';} else if(c==='\r'){} else cur+=c; } } if(cur||row.length){row.push(cur);rows.push(row);} return rows; }
+
+function renderAll(){ renderToday(); renderPark(); renderRoutes(); renderLost(); renderData(); }
+renderAll();
+</script>
+</body>
+</html>

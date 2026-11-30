@@ -1,0 +1,2 @@
+// 자동 생성: build_data.py (2026-12-01)
+window.OLPARK_DATA = {"meta": {"built": "2026-12-01", "sources": {}}, "congestion": {"sample": true, "n": 0, "hours": [], "latest": [], "by_month": [], "by_zone": {}, "rows": [], "period": ["2025-02", "2026-08"]}, "faq": {"sample": true, "n": 0, "items": []}, "monthly": {"sample": true, "n": 0, "items": []}, "lawn": {"sample": true, "n": 0, "items": []}, "events_en": {"sample": true, "n": 0, "items": []}, "inout": {"sample": true, "n": 0}};
