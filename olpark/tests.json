@@ -1,0 +1,245 @@
+{
+ "cases": [
+  {
+   "grades": [
+    "보통",
+    "혼잡",
+    "혼잡"
+   ],
+   "scores": [
+    "혼잡 점수 35/100",
+    "혼잡 점수 71/100",
+    "혼잡 점수 85/100"
+   ],
+   "rec": 0,
+   "events": 1,
+   "tips": 4,
+   "ev": 7,
+   "cf": 4,
+   "evidence": true,
+   "reasons": 2,
+   "live": "2026-12-05 혼잡 신호등. 오전 보통, 낮 혼잡, 저녁 혼잡. 오전 06~12시 방문을 추천합니다.",
+   "date": "2026-12-05",
+   "who": [
+    "wheel",
+    "senior"
+   ],
+   "mode": "car",
+   "expect_events": 1,
+   "events_ok": true
+  },
+  {
+   "grades": [
+    "보통",
+    "혼잡",
+    "혼잡"
+   ],
+   "scores": [
+    "혼잡 점수 35/100",
+    "혼잡 점수 71/100",
+    "혼잡 점수 85/100"
+   ],
+   "rec": 0,
+   "events": 1,
+   "tips": 2,
+   "ev": 6,
+   "cf": 2,
+   "evidence": true,
+   "reasons": 2,
+   "live": "2026-12-05 혼잡 신호등. 오전 보통, 낮 혼잡, 저녁 혼잡. 오전 06~12시 방문을 추천합니다.",
+   "date": "2026-12-05",
+   "who": [
+    "stroller"
+   ],
+   "mode": "transit",
+   "expect_events": 1,
+   "events_ok": true
+  },
+  {
+   "grades": [
+    "여유",
+    "여유",
+    "여유"
+   ],
+   "scores": [
+    "혼잡 점수 20/100",
+    "혼잡 점수 30/100",
+    "혼잡 점수 30/100"
+   ],
+   "rec": 0,
+   "events": 0,
+   "tips": 2,
+   "ev": 5,
+   "cf": 3,
+   "evidence": true,
+   "reasons": 2,
+   "live": "2026-12-02 혼잡 신호등. 오전 여유, 낮 여유, 저녁 여유. 오전 06~12시 방문을 추천합니다.",
+   "date": "2026-12-02",
+   "who": [
+    "senior"
+   ],
+   "mode": "transit",
+   "expect_events": 0,
+   "events_ok": true
+  },
+  {
+   "grades": [
+    "보통",
+    "혼잡",
+    "혼잡"
+   ],
+   "scores": [
+    "혼잡 점수 35/100",
+    "혼잡 점수 71/100",
+    "혼잡 점수 85/100"
+   ],
+   "rec": 0,
+   "events": 1,
+   "tips": 4,
+   "ev": 8,
+   "cf": 2,
+   "evidence": true,
+   "reasons": 2,
+   "live": "2026-12-06 혼잡 신호등. 오전 보통, 낮 혼잡, 저녁 혼잡. 오전 06~12시 방문을 추천합니다.",
+   "date": "2026-12-06",
+   "who": [
+    "kid",
+    "stroller"
+   ],
+   "mode": "car",
+   "expect_events": 1,
+   "events_ok": true
+  },
+  {
+   "grades": [
+    "여유",
+    "여유",
+    "여유"
+   ],
+   "scores": [
+    "혼잡 점수 20/100",
+    "혼잡 점수 30/100",
+    "혼잡 점수 30/100"
+   ],
+   "rec": 0,
+   "events": 0,
+   "tips": 1,
+   "ev": 3,
+   "cf": 0,
+   "evidence": true,
+   "reasons": 2,
+   "live": "2026-12-09 혼잡 신호등. 오전 여유, 낮 여유, 저녁 여유. 오전 06~12시 방문을 추천합니다.",
+   "date": "2026-12-09",
+   "who": [],
+   "mode": "walk",
+   "expect_events": 0,
+   "events_ok": true
+  },
+  {
+   "grades": [
+    "여유",
+    "보통",
+    "혼잡"
+   ],
+   "scores": [
+    "혼잡 점수 20/100",
+    "혼잡 점수 46/100",
+    "혼잡 점수 75/100"
+   ],
+   "rec": 0,
+   "events": 1,
+   "tips": 3,
+   "ev": 7,
+   "cf": 4,
+   "evidence": true,
+   "reasons": 2,
+   "live": "2026-12-31 혼잡 신호등. 오전 여유, 낮 보통, 저녁 혼잡. 오전 06~12시 방문을 추천합니다.",
+   "date": "2026-12-31",
+   "who": [
+    "wheel"
+   ],
+   "mode": "car",
+   "expect_events": 1,
+   "events_ok": true
+  },
+  {
+   "grades": [
+    "보통",
+    "보통",
+    "보통"
+   ],
+   "scores": [
+    "혼잡 점수 35/100",
+    "혼잡 점수 55/100",
+    "혼잡 점수 40/100"
+   ],
+   "rec": 0,
+   "events": 0,
+   "tips": 1,
+   "ev": 4,
+   "cf": 0,
+   "evidence": true,
+   "reasons": 2,
+   "live": "2027-05-16 혼잡 신호등. 오전 보통, 낮 보통, 저녁 보통. 오전 06~12시 방문을 추천합니다.",
+   "date": "2027-05-16",
+   "who": [
+    "pet"
+   ],
+   "mode": "walk",
+   "expect_events": 0,
+   "events_ok": true
+  }
+ ],
+ "qa": [
+  {
+   "query": "휠체어 대여",
+   "q": "가장 가까운 답휠체어 무료 대여",
+   "hasEvidence": true,
+   "none": false
+  },
+  {
+   "query": "유모차 대여",
+   "q": "가장 가까운 답유아차(유모차) 무료 대여",
+   "hasEvidence": true,
+   "none": false
+  },
+  {
+   "query": "주차 요금",
+   "q": "가장 가까운 답주차요금 감면",
+   "hasEvidence": true,
+   "none": false
+  },
+  {
+   "query": "개방 시간",
+   "q": "가장 가까운 답공원 개방 시간은 어떻게 되나요?예시",
+   "hasEvidence": true,
+   "none": false
+  },
+  {
+   "query": "음수대",
+   "q": "가장 가까운 답음수대 위치",
+   "hasEvidence": true,
+   "none": false
+  },
+  {
+   "query": "드론",
+   "q": "가장 가까운 답드론을 날릴 수 있나요?예시",
+   "hasEvidence": true,
+   "none": false
+  },
+  {
+   "query": "야간 조명 몇 시에 켜지나요",
+   "q": "이 질문은 기관 데이터에서 찾지 못했습니다.",
+   "hasEvidence": false,
+   "none": true
+  }
+ ],
+ "a11y": {
+  "fs": "21px",
+  "hc": true,
+  "lang": "ko",
+  "enNotes": 0,
+  "minTouch": 44
+ },
+ "pageerrors": []
+}

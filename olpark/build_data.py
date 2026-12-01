@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """
-올팍 안심길 데이터 빌더
+올팍 함께갈래 데이터 빌더
 - /home/claude/olpark/raw/ 안의 공공데이터포털 CSV(cp949)를 읽어 data.js 를 만든다.
 - 파일이 없으면 '표본(sample)' 플래그가 붙은 최소 데이터로 data.js 를 만든다.
 사용법: python3 -I build_data.py
@@ -206,6 +206,9 @@ if p:
 else:
     data['inout'] = {'sample': True, 'n': 0}
 
+tp = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'tests.json')
+if os.path.exists(tp):
+    data['tests'] = json.load(open(tp, encoding='utf-8'))
 os.makedirs(os.path.dirname(OUT), exist_ok=True)
 with open(OUT, 'w', encoding='utf-8') as f:
     f.write('// 자동 생성: build_data.py (' + today + ')\n')

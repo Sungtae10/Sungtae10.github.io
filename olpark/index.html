@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>올팍 안심길 | 공공데이터로 미리 설계하는 올림픽공원 방문</title>
+<title>올팍 함께갈래 | 공공데이터로 미리 설계하는, 누구나 편한 올림픽공원 방문</title>
 <meta name="description" content="한국체육산업개발(주) 공공데이터를 엮어 교통약자와 가족 방문객이 덜 붐비는 시간, 주차, 느린 산책길, 근거 있는 답을 한 화면에서 확인하는 서비스">
 <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
@@ -105,12 +105,17 @@ body.hc .heat div{color:#fff}
 .timeline{list-style:none;padding:0;margin:8px 0}
 .timeline li{display:grid;grid-template-columns:120px 1fr;gap:10px;padding:8px 0;border-bottom:1px dashed var(--line)}
 .timeline li b{color:var(--green)}
+.ck{border:1px solid var(--line);border-radius:12px;padding:12px;background:var(--card)}
+.ck .st{font-size:.78rem;font-weight:800;padding:2px 8px;border-radius:999px;display:inline-block;margin-bottom:6px}
+.ck.e .st{background:var(--green-2);color:var(--green)}.ck.c .st{background:var(--amber-2);color:var(--amber)}
+.ck h4{margin:2px 0 4px;font-size:1rem}.ck p{margin:0 0 6px;font-size:.92rem}.ck a{font-size:.82rem}
+@media print{header.top,nav.tabs,.hero,.a11y,button{display:none!important}body{background:#fff}.card{box-shadow:none;border:none}}
 </style>
 </head>
 <body>
 <header class="top">
   <div class="bar">
-    <a class="logo" href="#" aria-label="올팍 안심길 홈"><span class="mark">安</span>올팍 안심길<small>공공데이터로 미리 설계하는 올림픽공원</small></a>
+    <a class="logo" href="#" aria-label="올팍 함께갈래 홈"><span class="mark">올</span>올팍 함께갈래<small>공공데이터로 미리 설계하는 올림픽공원</small></a>
     <span class="tag" id="dataBadge" role="status" aria-live="polite" title="탑재 데이터 상태">데이터 상태 확인 중</span>
     <div class="a11y" role="group" aria-label="접근성 설정">
       <button class="btn small" id="fsM" aria-pressed="false" aria-label="글자 크게" title="글자 크게">가<span style="font-size:1.15em">가</span></button>
@@ -173,6 +178,10 @@ body.hc .heat div{color:#fff}
       <div id="evList"></div>
       <h3>함께 가는 분을 위한 제안</h3>
       <ul class="reason" id="tips"></ul>
+      <h3>출발 전 체크리스트 <span class="mini" id="ckCount"></span></h3>
+      <p class="mini">공개 근거가 있는 항목과 현장·주최측에 따로 확인해야 하는 항목을 나눠서 보여 드립니다. 데이터에 없는 것을 "가능"이나 "불가"로 단정하지 않습니다.</p>
+      <div class="cols3" id="checks"></div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><button class="btn" onclick="window.print()">체크리스트 인쇄 / PDF</button><button class="btn" id="dlConfirm">확인 필요 항목 내려받기</button></div>
       <div class="evidence" id="evidence"></div>
     </div>
   </section>
@@ -209,7 +218,7 @@ body.hc .heat div{color:#fff}
   <section class="panel" id="tab-walk" role="tabpanel" aria-labelledby="tabbtn-walk">
     <div class="card">
       <h2>느린 산책길 3코스</h2>
-      <p class="lead">경사가 완만하고 쉼터가 가까운 길만 골랐습니다. 계절 볼거리는 <b>수목정보·장미광장·생태갤러리</b> 데이터에서, 잔디 개방 여부는 <b>잔디시설정보</b>에서 가져옵니다.</p>
+      <p class="lead">경사가 완만하고 쉼터가 가까운 길만 골랐습니다. 계절 볼거리는 <b>수목정보·장미광장·생태갤러리</b> 데이터에서, 잔디 개방 여부는 <b>잔디시설정보</b>에서 가져옵니다. 현장의 보행정보안내판(서울시 유니버설디자인 안내체계: 몽촌둘레길·역사문화길·토성언덕길의 거리·소요시간·난이도)과 함께 보면 됩니다.</p>
       <div class="row" style="margin-top:8px">
         <div><label for="season">계절</label><select id="season"><option value="spring">봄(3~5월)</option><option value="summer">여름(6~8월)</option><option value="autumn">가을(9~11월)</option><option value="winter">겨울(12~2월)</option></select></div>
         <div><label for="need">우선 조건</label><select id="need"><option value="flat">평지 위주</option><option value="shade">그늘 많은 길</option><option value="indoor">실내 쉼터 가까운 길</option><option value="short">짧은 길</option></select></div>
@@ -274,13 +283,16 @@ body.hc .heat div{color:#fff}
           <li><b>2028</b><span>서울올림픽 40주년 방문객 증가 대비 운영, 월간 데이터 품질 보고 지속</span></li>
         </ul>
         <p class="mini">운영비: 정적 호스팅 0원, 자동 수집 0원(GitHub Actions 무료 한도), 도메인 연 2만원 내외. 서버·DB 없이 돌아가도록 설계해 2028년까지 유지에 부담이 없습니다.</p>
+        <h3>자동 검증 로그</h3>
+        <p class="mini">헤드리스 브라우저로 조건 조합을 넣고 출력(신호등 등급, 공연 건수, 체크리스트 항목 수, 답변 유무)을 확인한 결과입니다. 규칙 출력 검증이며 이용자 대상 현장 검증은 아닙니다.</p>
+        <div id="testlog"></div>
         <h3>실데이터 불러오기 (시연용)</h3>
         <div class="uploader"><label for="csv" class="btn">공공데이터포털 CSV 선택</label><input type="file" id="csv" multiple accept=".csv"><div class="mini" style="margin-top:6px">혼잡도·FAQ·월별주차·잔디·영문공연 CSV를 고르면 화면이 실데이터로 바뀝니다 (브라우저 안에서만 처리, 업로드 없음).</div></div>
       </div>
     </div>
   </section>
 
-  <p class="foot">올팍 안심길 | 제안자 김성태 (성균관대학교 기술경영전문대학원) | 데이터 출처: 공공데이터포털(www.data.go.kr) 한국체육산업개발주식회사 개방 데이터, 공공누리 출처표시 | 소스: <a href="https://github.com/Sungtae10/Sungtae10.github.io" target="_blank" rel="noopener">GitHub</a></p>
+  <p class="foot">올팍 함께갈래 | 제안자 김성태 (성균관대학교 기술경영전문대학원) | 데이터 출처: 공공데이터포털(www.data.go.kr) 한국체육산업개발주식회사 개방 데이터(공공누리 출처표시), 한국관광공사 무장애 여행정보, 서울다누림관광 | 편의시설 확인일 2026-12-01 | 소스: <a href="https://github.com/Sungtae10/Sungtae10.github.io" target="_blank" rel="noopener">GitHub</a></p>
 </div>
 
 <div id="live" class="sr-only" aria-live="polite"></div>
@@ -300,6 +312,43 @@ const EVENTS = [
   {d:['2027-02-20','2027-02-21'], t:'씨엔블루 콘서트', v:'KSPO DOME', s:'18:00'},
 ];
 const USER_EVENTS = [];
+// 편의시설·접근성 사실: 공개 자료에서 확인한 항목(e)과 따로 확인해야 하는 항목(c). 확인일 2026-12-01.
+const SRC = {
+  tour:['한국관광공사 무장애 여행정보(올림픽공원 경기장)','https://access.visitkorea.or.kr/ms/detail.do?cotId=b98a7346-73b3-4448-8313-cbaec34329dc'],
+  danurim:['서울다누림관광 편의정보(올림픽공원)','https://www.seouldanurim.net/attractions/D/TOURINFOTYPE2/34531'],
+  faq:['자주 묻는 질문정보(15089962)','https://www.data.go.kr/data/15089962/fileData.do'],
+  fac:['올림픽공원 공원이용시설 안내','https://www.ksponco.or.kr/olympicpark/menu.es?mid=a20106010000'],
+  park:['올림픽공원 주차 안내','https://www.ksponco.or.kr/olympicpark/parkingInfo?mid=a20111000000'],
+  ud:['서울시 유니버설디자인 정보안내체계(올림픽공원 시범 적용, 2023)','https://mediahub.seoul.go.kr/archives/2006860'],
+  ops:['올림픽공원 운영현황(3074924)','https://www.data.go.kr/data/3074924/openapi.do'],
+};
+const FACTS = [
+  {id:'wheel-rent', for:['wheel','senior'], st:'e', t:'휠체어 무료 대여', b:'세계평화의문(평화의 광장) 안내센터 5대, 동1문 안내센터 5대. 신분증을 맡기고 빌립니다. 당일 잔여 대수는 안내센터에 전화로 확인하세요.', src:'tour'},
+  {id:'stroller-rent', for:['stroller','kid'], st:'e', t:'유아차(유모차) 무료 대여', b:'동1문 안내센터 5대, 세계평화의문 안내센터 4대. 24개월 미만 대상, 무료 3시간, 신분증 보관.', src:'tour'},
+  {id:'nursing', for:['stroller','kid'], st:'e', t:'유아휴게실·기저귀 교환대', b:'동1문과 서1문(평화의 문) 안내센터에 유아휴게실이 있고 기저귀 교환대와 수유실이 있다고 안내됩니다.', src:'danurim'},
+  {id:'desk-height', for:['wheel'], st:'c', t:'안내데스크 높이', b:'외부 접근성 평가에서 안내데스크가 높아 휠체어 사용자가 접근하기 어렵다고 적혀 있습니다. 동행인이 있으면 수월하고, 없으면 직원 호출을 권합니다.', src:'danurim'},
+  {id:'center-hours', for:['wheel','senior','stroller','kid'], st:'c', t:'안내센터 운영·휴게시간', b:'대여와 유아휴게실은 안내센터 운영시간 안에서만 이용됩니다. 저녁 공연 뒤 반납 시각이 운영시간을 넘기지 않는지 공원이용시설 안내에서 확인하세요.', src:'fac'},
+  {id:'dis-parking', for:['car'], st:'e', t:'장애인 주차구역', b:'주차장마다 장애인 이용구역 안내가 게시되어 있다고 기관 FAQ(일련번호 19022, 2016-05-03)가 답합니다. 빈자리 수는 데이터에 없어 현장에서 확인합니다.', src:'faq'},
+  {id:'park-fee', for:['car'], st:'e', t:'주차요금 감면', b:'공식 주차 안내 기준 경차·장애인·국가유공자·저공해차는 50% 감면, 공연 관람객 할인은 없습니다. 증빙을 챙기세요.', src:'park'},
+  {id:'ramp', for:['car','wheel'], st:'c', t:'주차장에서 광장까지 경사로', b:'주차 안내에 만남의광장 쪽 경사로(그래피티의 벽 주차장, 올림픽공원역 방향)가 안내됩니다. 주차장별 턱·경사의 전 구간 확인은 2027년 실측 항목입니다.', src:'park'},
+  {id:'restroom', for:['wheel','senior','stroller'], st:'e', t:'장애인 화장실·전용 주차구역', b:'장애인 전용 화장실과 전용 주차구역이 있고 진입로 접근성이 좋다고 무장애 여행정보에 적혀 있습니다.', src:'tour'},
+  {id:'water', for:['*'], st:'e', t:'음수대 위치', b:'피크닉장, 장미광장, 만남의광장 분수대 주변 등에 음수대가 있다고 기관 FAQ(일련번호 18999, 2026-08-19)가 답합니다. 겨울철 가동 여부는 현장 확인.', src:'faq'},
+  {id:'report', for:['*'], st:'e', t:'시설 파손·이상 신고', b:'시설이 파손되었으면 순찰 직원이나 출입구 안내 창구에 알리면 됩니다. 기관 FAQ 일련번호 19010(2024-07-09).', src:'faq'},
+  {id:'ud-route', for:['*'], st:'e', t:'보행정보안내판', b:'서울시 유니버설디자인 안내체계로 몽촌둘레길·역사문화길·토성언덕길의 거리·소요시간·난이도가 현장 안내판에 적혀 있습니다(휠체어 접근성 고려).', src:'ud'},
+  {id:'subway', for:['transit'], st:'c', t:'지하철 엘리베이터 가동', b:'올림픽공원역(5·9호선) 3번 출구, 몽촌토성역(8호선) 1번 출구가 공원 입구와 가깝습니다. 엘리베이터 당일 가동 여부는 서울교통공사 교통약자 정보와 연계해 표시할 예정입니다.', src:'ops'},
+  {id:'venue-seat', for:['wheel','senior'], st:'c', t:'공연장 휠체어석·무단차 동선', b:'공연별 휠체어석 위치와 출입구부터 좌석까지의 무단차 이동은 공공데이터에 없습니다. 예매처·주최측에 확인하세요.', src:'fac'},
+  {id:'pet', for:['pet'], st:'e', t:'반려동물 동반', b:'리드줄과 배변봉투 지참이 원칙입니다. 공연 입장 대기열 구역은 피하세요.', src:'ops'},
+];
+let lastConfirm = [];
+function renderChecks(who, mode, evs){
+  const sel = new Set(['*', mode==='car'?'car':(mode==='transit'?'transit':'walk'), ...who]);
+  const items = FACTS.filter(f => f.for.some(k => sel.has(k)));
+  const ev = items.filter(x=>x.st==='e'), cf = items.filter(x=>x.st==='c');
+  $('#ckCount').textContent = `공개 근거 있음 ${ev.length} · 추가 확인 필요 ${cf.length}`;
+  $('#checks').innerHTML = [...ev, ...cf].map(f => `<div class="ck ${f.st}"><span class="st">${f.st==='e'?'공개 근거 있음':'추가 확인 필요'}</span><h4>${esc(f.t)}</h4><p>${esc(f.b)}</p><a href="${SRC[f.src][1]}" target="_blank" rel="noopener">${esc(SRC[f.src][0])}</a></div>`).join('');
+  lastConfirm = cf;
+}
+
 const ROUTES = [
   {id:'A', name:'평화의 문 · 몽촌해자 물길 코스', km:'약 1.6km', time:'천천히 40~50분', flat:5, shade:3, indoor:2, short:4,
    steps:['몽촌토성역 1번 출구','평화의 문','평화의 광장','몽촌해자(물길) 둘레','장미광장','평화의 문'],
@@ -417,6 +466,7 @@ $('#go').onclick = () => {
   if(mode==='transit') tips.push('올림픽공원역(5·9호선)과 몽촌토성역(8호선) 모두 엘리베이터가 있습니다. 공연 종료 직후 30분은 역이 가장 붐빕니다.');
   if(!tips.length) tips.push(`${names[best]}이 가장 여유롭습니다. 공연이 있는 날은 공연 시작 2~3시간 전부터 주차장이 먼저 찹니다.`);
   $('#tips').innerHTML = tips.map(x=>`<li>${x}</li>`).join('');
+  renderChecks(who, mode, r.evs);
   $('#evidence').innerHTML = `<b>근거 데이터</b> 공연정보(3037877)·대관정보(15015212) → 그날 행사 | 입출차 정보(15138735)·입출차 전체구역(15159093) → 시간대 기준선 | 월별주차현황(15131671) → 계절 보정 | 연계데이터 2025(15164822) → 계수 학습(예정) | 공연장 좌석 규모 → 올림픽공원 공연장 안내. 점수는 0~100 상대 지표이며, 2025년 연계데이터로 보정하기 전까지는 '가정값' 표시를 유지합니다.`;
   say(`${d} 혼잡 신호등. 오전 ${grade(r.s[0])[1]}, 낮 ${grade(r.s[1])[1]}, 저녁 ${grade(r.s[2])[1]}. ${names[best]} 방문을 추천합니다.`);
   $('#result').scrollIntoView({behavior:'smooth'});
@@ -454,12 +504,12 @@ $('#season').onchange = renderRoutes; $('#need').onchange = renderRoutes;
 /* ============================ ④ 물어보세요 ============================ */
 function grams(s){ s=(s||'').toLowerCase().replace(/[^가-힣a-z0-9]/g,''); const g=new Set(); for(let i=0;i<s.length-1;i++) g.add(s.slice(i,i+2)); if(s.length===1) g.add(s); return g; }
 function sim(q, t){ const a=grams(q), b=grams(t); let n=0; a.forEach(x=>{ if(b.has(x)) n++; }); return n/Math.max(1,Math.min(a.size,b.size)); }
-const SYN = {'휠체어':'휠체어 대여 교통약자 장애인','주차':'주차 주차장 주차요금 차량','요금':'요금 입장료 무료 유료','화장실':'화장실 위치','자전거':'자전거 대여 자전거도로','개방':'개방 시간 이용시간 운영시간','드론':'드론 비행','분실':'분실 유실물 잃어버린','반려':'반려동물 애완견 강아지'};
-function faqItems(){ return (D.faq && !D.faq.sample)? D.faq.items : FAQ_FALLBACK; }
-function ask(q){ if(!q.trim()) return; let qq=q; Object.keys(SYN).forEach(k=>{ if(q.includes(k)) qq += ' '+SYN[k]; }); const items = faqItems().map(it=>({it, s: 0.65*sim(qq, it.q)+0.35*sim(qq, it.a)})).sort((a,b)=>b.s-a.s).filter(x=>x.s>0.08).slice(0,3);
+const SYN = {'휠체어':'휠체어 대여 교통약자 장애인 안내센터 무료','유모차':'유아차 유모차 대여 수유실 유아휴게실','유아차':'유아차 유모차 대여 수유실 유아휴게실','수유':'수유실 유아휴게실 기저귀','엘리베이터':'엘리베이터 지하철 역 가동','음수대':'음수대 물 식수','주차':'주차 주차장 주차요금 차량','요금':'요금 입장료 무료 유료','화장실':'화장실 위치','자전거':'자전거 대여 자전거도로','개방':'공원 개방 시간 출입 도보 차량','드론':'드론 비행','분실':'분실 유실물 잃어버린','반려':'반려동물 애완견 강아지'};
+function faqItems(){ const base = (D.faq && !D.faq.sample)? D.faq.items : FAQ_FALLBACK; const facts = FACTS.map(f=>({no:'-', id:f.id, cat:'편의시설·접근성', q:f.t, a:f.b, date:'확인일 2026-12-01', fact:true, src:f.src})); return base.concat(facts); }
+function ask(q){ if(!q.trim()) return; let qq=q; Object.keys(SYN).forEach(k=>{ if(q.includes(k)) qq += ' '+SYN[k]; }); const items = faqItems().map(it=>({it, s: 0.65*sim(qq, it.q)+0.35*sim(qq, it.a)})).sort((a,b)=>b.s-a.s).filter(x=>x.s>0.2).slice(0,3);
   const real = D.faq && !D.faq.sample;
   if(!items.length){ $('#answers').innerHTML = `<div class="faq-item"><div class="q">이 질문은 기관 데이터에서 찾지 못했습니다.</div><div class="a">지어내지 않습니다. 한국체육산업개발(주) 디지털혁신팀 02-2180-3504 또는 올림픽공원 안내로 문의해 주세요. 이 질문은 "자주 묻는 질문에 없는 질문" 로그에 기록되어 월간 보고서로 기관에 전달됩니다.</div></div>`; say('기관 데이터에서 답을 찾지 못했습니다.'); return; }
-  $('#answers').innerHTML = items.map(({it,s},i)=>`<div class="faq-item"><div class="q">${i===0?'<span class="tag ok" style="margin:0 6px 0 0">가장 가까운 답</span>':''}${esc(it.q)}${it.sample?'<span class="tag sample">예시</span>':''}</div><div class="a">${esc(it.a)}</div><div class="evidence"><b>근거</b> ${real? `자주 묻는 질문정보(15089962) 순번 ${esc(it.no)} · 일련번호 ${esc(it.id)} · 카테고리 ${esc(it.cat)} · 등록일 ${esc(it.date)}` : `실데이터 CSV 미탑재 상태의 예시 답변 (${it.date}). CSV를 불러오면 49건의 실제 FAQ로 바뀝니다.`} · 일치도 ${(s*100).toFixed(0)}%</div></div>`).join('');
+  $('#answers').innerHTML = items.map(({it,s},i)=>`<div class="faq-item"><div class="q">${i===0?'<span class="tag ok" style="margin:0 6px 0 0">가장 가까운 답</span>':''}${esc(it.q)}${it.sample?'<span class="tag sample">예시</span>':''}</div><div class="a">${esc(it.a)}</div><div class="evidence"><b>근거</b> ${it.fact? `<a href="${SRC[it.src][1]}" target="_blank" rel="noopener">${esc(SRC[it.src][0])}</a> · ${esc(it.date)}` : (real? `자주 묻는 질문정보(15089962) 순번 ${esc(it.no)} · 일련번호 ${esc(it.id)} · 카테고리 ${esc(it.cat)} · 등록일 ${esc(it.date)}` : `실데이터 CSV 미탑재 상태의 예시 답변 (${it.date}). CSV를 불러오면 49건의 실제 FAQ로 바뀝니다.`)} · 일치도 ${(s*100).toFixed(0)}%</div></div>`).join('');
   say(items[0].it.q + '. ' + items[0].it.a);
 }
 $('#ask').onclick = () => ask($('#q').value); $('#q').onkeydown = e => { if(e.key==='Enter') ask($('#q').value); };
@@ -471,7 +521,11 @@ function renderLost(){ const d=$('#lostDate').value, kw=($('#lostKw').value||'')
 $('#lostGo').onclick = renderLost; $('#lostSub').onclick = () => { alert('정식 서비스에서는 이메일 또는 카카오 알림톡으로 "키워드 + 날짜 이후 접수" 조건의 새 유실물을 알려 드립니다. (프로토타입에서는 화면 안내만 제공)'); };
 
 /* ============================ ⑥ 데이터·운영 ============================ */
-function renderData(){ $('#catalog tbody').innerHTML = CATALOG.map((r,i)=>`<tr><td>${i+1}</td><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td></tr>`).join('');
+function renderTests(){ const t=D.tests; if(!t){ $('#testlog').innerHTML='<p class="mini">검증 로그 없음</p>'; return; } const who={wheel:'휠체어',stroller:'유아차',senior:'어르신',kid:'어린이',pet:'반려동물'}; const mode={car:'자가용',transit:'대중교통',walk:'도보'};
+  $('#testlog').innerHTML = `<div class="scroll"><table><thead><tr><th>날짜</th><th>동반자</th><th>이동</th><th>신호등(오전/낮/저녁)</th><th>공연</th><th>근거/확인 항목</th><th>판정</th></tr></thead><tbody>${t.cases.map(c=>`<tr><td>${c.date}</td><td>${c.who.map(w=>who[w]).join('·')||'-'}</td><td>${mode[c.mode]}</td><td>${c.grades.join(' / ')}</td><td>${c.events}건</td><td>${c.ev} / ${c.cf}</td><td>${c.events_ok&&c.evidence?'<span class="tag ok">일치</span>':'<span class="tag warn">확인</span>'}</td></tr>`).join('')}</tbody></table></div>
+  <div class="scroll" style="margin-top:8px"><table><thead><tr><th>질문</th><th>첫 답</th><th>근거 카드</th></tr></thead><tbody>${t.qa.map(a=>`<tr><td>${esc(a.query)}</td><td>${esc((a.q||'').replace('가장 가까운 답','').replace('예시',' (예시)'))}</td><td>${a.none?'<span class="tag warn">모른다고 답함</span>':(a.hasEvidence?'<span class="tag ok">있음</span>':'없음')}</td></tr>`).join('')}</tbody></table></div>
+  <p class="mini">접근성 토글 검증: 글자 ${t.a11y.fs}, 고대비 ${t.a11y.hc?'켜짐':'꺼짐'}, 최소 터치 높이 ${t.a11y.minTouch}px, 페이지 오류 ${t.pageerrors.length}건.</p>`; }
+function renderData(){ renderTests(); $('#catalog tbody').innerHTML = CATALOG.map((r,i)=>`<tr><td>${i+1}</td><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td></tr>`).join('');
   $('#quality').innerHTML = `<div class="scroll"><table><thead><tr><th>데이터</th><th>발견한 문제</th><th>서비스의 처리</th></tr></thead><tbody>${QUALITY.map(r=>`<tr><td><b>${r[0]}</b></td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join('')}</tbody></table></div>`;
   let n=0; const got=[]; ['congestion','faq','monthly','lawn','events_en','inout'].forEach(k=>{ if(D[k]&&!D[k].sample){ n+=D[k].n||0; got.push(k);} }); $('#k3').textContent = fmt(n); const b=$('#dataBadge'); if(n){ b.textContent=`실데이터 ${fmt(n)}행 탑재 (${(D.meta&&D.meta.built)||''})`; b.classList.add('ok'); } else { b.textContent='표본 모드 (실데이터 CSV 미탑재)'; b.classList.add('warn'); } }
 
@@ -490,6 +544,7 @@ $('#csv').onchange = async e => { for(const f of e.target.files){ const buf = aw
 function parseCSV(t){ const rows=[]; let row=[], cur='', q=false; for(let i=0;i<t.length;i++){ const c=t[i]; if(q){ if(c==='"'){ if(t[i+1]==='"'){cur+='"'; i++;} else q=false; } else cur+=c; } else { if(c==='"') q=true; else if(c===','){row.push(cur);cur='';} else if(c==='\n'){row.push(cur);rows.push(row);row=[];cur='';} else if(c==='\r'){} else cur+=c; } } if(cur||row.length){row.push(cur);rows.push(row);} return rows; }
 
 function renderAll(){ renderToday(); renderPark(); renderRoutes(); renderLost(); renderData(); }
+$('#dlConfirm').onclick = () => { if(!lastConfirm.length){ alert('확인이 필요한 항목이 없습니다.'); return; } const txt = lastConfirm.map(f=>`[추가 확인] ${f.t}\n${f.b}\n출처: ${SRC[f.src][0]} ${SRC[f.src][1]}`).join('\n\n'); const b = new Blob([txt], {type:'text/plain;charset=utf-8'}); const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = '올팍함께갈래_확인필요항목.txt'; a.click(); URL.revokeObjectURL(a.href); };
 renderAll();
 </script>
 </body>
