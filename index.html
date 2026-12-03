@@ -704,7 +704,7 @@ a:focus-visible, button:focus-visible {
     <section class="sec" id="work">
       <h2 class="sec-label"><span class="ko">프로젝트</span><span class="en">Work</span></h2>
       <div class="sec-body">
-        <p class="lead"><span class="ko">모든 프로젝트의 코드와 평가 결과는 공개 저장소에 있습니다.</span><span class="en">Code and evaluation results for every project are in public repositories.</span></p>
+        <p class="lead"><span class="ko">모든 프로젝트의 코드와 평가 결과는 공개 저장소에 있습니다. 기획 단계 프로젝트는 설계 문서만 공개합니다.</span><span class="en">Code and evaluation results for every project are in public repositories. Concept-stage projects publish design documents only.</span></p>
 
         <article class="entry">
           <p class="meta"><span class="ko">2026.06~07 | NIPA × Google Study Jam PBL 2기 최종 프로젝트</span><span class="en">Jun–Jul 2026 | Final project, NIPA × Google Study Jam PBL (2nd cohort)</span></p>
@@ -727,6 +727,15 @@ a:focus-visible, button:focus-visible {
           <p class="note"><span class="ko">약점은 검색 단계입니다. 맞는 문단을 찾았을 때 생성 답변은 근거를 벗어나지 않았습니다.</span><span class="en">Retrieval is the weak point. When the right passages were retrieved, the answers stayed grounded.</span></p>
           <ul class="stack" aria-label="Stack"><li>Python</li><li>Streamlit</li><li>LangChain</li><li>ChromaDB</li><li>OpenAI gpt-4o-mini</li></ul>
           <p class="links"><a href="https://github.com/Sungtae10/dart-foresight-ai" target="_blank" rel="noopener"><span class="ko">GitHub 저장소</span><span class="en">GitHub repository</span></a></p>
+        </article>
+
+        <article class="entry">
+          <p class="meta"><span class="ko">2026.11 | 개인 기획 | 국부펀드 KIC AI 에이전트 공모전 예선 리더보드 25위 / 1,231팀</span><span class="en">Nov 2026 | Individual concept | 25th of 1,231 teams on the preliminary leaderboard, KIC AI Agent Competition</span></p>
+          <h3>Promise Ledger</h3>
+          <p><span class="ko">공시에 적힌 경영진의 약속(생산능력, 투자, 출시, 주주환원 목표 등)을 원장에 기록하고, 이후 공시에서 이행 근거를 원문과 함께 찾아 검증하는 투자 리서치 보조 AI Agent 기획입니다. 계획, 수집, 추출, 검색, 검증, 감사의 6개 역할로 나눴고, 수치 검산은 LLM이 아니라 코드가 맡습니다.</span><span class="en">A concept for an investment-research AI agent that records management commitments (capacity, capex, launches, shareholder-return targets) from filings in a ledger and checks later filings for source-linked evidence. It splits the work into six roles (plan, collect, extract, retrieve, verify, audit), and code rather than the LLM does the numeric checks.</span></p>
+          <p class="note"><span class="ko">DART-Foresight AI에서 약점이 검색 단계였던 점을 반영해, 검색과 검증을 따로 평가하고 근거가 부족하면 '공시 부족'으로 답을 보류하도록 설계했습니다. 아직 코드는 없고 평가 계획만 공개합니다.</span><span class="en">Because retrieval was the weak point in DART-Foresight AI, retrieval and verification are evaluated separately, and the agent abstains with 'insufficient disclosure' when evidence is missing. No code yet; only the evaluation plan is published.</span></p>
+          <ul class="stack" aria-label="Stack"><li>SEC EDGAR</li><li>OpenDART</li><li>Hybrid retrieval</li><li>Agent workflow</li></ul>
+          <p class="links"><a href="https://github.com/Sungtae10/Sungtae10.github.io/tree/main/projects/promise-ledger" target="_blank" rel="noopener"><span class="ko">설계 문서</span><span class="en">Design document</span></a></p>
         </article>
 
         <article class="entry">
