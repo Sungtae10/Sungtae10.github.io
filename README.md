@@ -6,6 +6,7 @@ Master's Student in Management of Technology (MOT), Sungkyunkwan University | Qu
 
 - Research: LLM-based Corporate Foresight Maturity (CFM) index from corporate disclosures
 - Selected work: [DART-Foresight AI](https://github.com/Sungtae10/dart-foresight-ai), [Promise Ledger](projects/promise-ledger/README.md) (concept), [아흔날 Aheunnal](projects/aheunnal/README.md) (business plan + MVP; [Lean Startup course log](projects/lean-startup/README.md)), [AX Radar](https://github.com/Sungtae10/codyssey-a1-3-ax-radar), [News Insight Pipeline](https://github.com/Sungtae10/codyssey-a2-news-pipeline), [No-code Automation](https://github.com/Sungtae10/codyssey-b1-3-nocode-automation)
+- Course logs (SKKU MOT, fall 2026): [Lean Startup](projects/lean-startup/README.md), [Technology Planning](projects/technology-planning/README.md)
 - Contact: [LinkedIn](https://www.linkedin.com/in/sungtaekim0122)
 
 The site is a single static `index.html` (Korean and English, switched in the page).
